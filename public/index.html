@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#146b3a">
+<title>活动管理平台 · 绿叶物流</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/styles.css?v=2.5.2">
+<link rel="stylesheet" href="/footer.css">
+  <script src="/theme-glass.js?v=2"></script>
+  <link rel="stylesheet" href="/theme-glass.css?v=30">
+</head>
+<body data-version="2026-11-16">
+
+<!-- ================= 顶部栏 ================= -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="/logo.png" alt="">
+      </span>
+      <span class="brand-text">
+        <strong>绿叶物流</strong>
+        <small>活动管理平台</small>
+      </span>
+    </div>
+
+    <div class="topbar-actions">
+      <span class="bot-chip" id="botChip" hidden>QQ 机器人离线</span>
+      <button type="button" class="btn ghost theme-btn" id="themeBtn" title="切换深色模式" aria-label="切换深色模式">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <span id="themeLabel">深色</span>
+      </button>
+      <button type="button" class="btn ghost" id="tmpBtn" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+        TMP 活动
+      </button>
+      <button type="button" class="btn ghost" id="backupBtn" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+        数据备份
+      </button>
+      <button type="button" class="btn ghost" id="notifyBtn" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        消息通知
+      </button>
+      <a class="btn ghost" id="saveLoaderLink" href="/save-loader.html" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M9 13h6"/></svg>
+        接档器
+      </a>
+      <button type="button" class="btn ghost" id="bgBtn" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 15-5-5L5 20"/></svg>
+        背景图
+      </button>
+      <button type="button" class="btn ghost admin-entry" id="adminBtn" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        账号管理
+        <span class="badge" id="pendingBadge" hidden>0</span>
+      </button>
+      <div class="user-chip" id="userChip" hidden>
+        <span class="user-avatar" id="userAvatar">·</span>
+        <span class="user-info">
+          <strong id="userName">—</strong>
+          <small id="userRole">—</small>
+        </span>
+        <button type="button" class="icon-btn" id="passwordBtn" title="修改密码" aria-label="修改密码">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8"/><path d="m17 6 3 3"/><path d="m14 9 2 2"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="logoutBtn" title="退出登录" aria-label="退出登录">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        </button>
+      </div>
+      <button type="button" class="btn primary" id="addBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        新增活动
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ================= 统计 ================= -->
+  <section class="stats" aria-label="活动统计">
+    <div class="stat">
+      <span class="stat-icon green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      </span>
+      <div class="stat-body"><span class="stat-value" id="statTotal">0</span><span class="stat-label">活动总数</span></div>
+    </div>
+    <div class="stat">
+      <span class="stat-icon blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </span>
+      <div class="stat-body"><span class="stat-value" id="statMonth">0</span><span class="stat-label">本月活动</span></div>
+    </div>
+    <div class="stat">
+      <span class="stat-icon amber">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+      </span>
+      <div class="stat-body"><span class="stat-value" id="statPending">0</span><span class="stat-label">待执行</span></div>
+    </div>
+    <div class="stat">
+      <span class="stat-icon violet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
+      </span>
+      <div class="stat-body">
+        <span class="stat-value" id="statDone">0</span>
+        <span class="stat-label" title="「活动是否完成」已勾选的活动数量">已完成</span>
+      </div>
+    </div>
+    <button type="button" class="stat stat-online" id="onlineMapBtn" title="查看 TMP 在线玩家地图">
+      <span class="stat-icon cyan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m3.6 9 16.8 6M3.6 15l16.8-6"/><circle cx="12" cy="12" r="2.4"/></svg>
+      </span>
+      <div class="stat-body">
+        <span class="stat-value" id="statOnline">—</span>
+        <span class="stat-label" id="statOnlineLabel">TMP 在线</span>
+      </div>
+    </button>
+    <button type="button" class="stat stat-online" id="hmpMapBtn" title="查看 HMP 在线玩家地图">
+      <span class="stat-icon pink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M3 12h18"/></svg>
+      </span>
+      <div class="stat-body">
+        <span class="stat-value" id="statHmp">—</span>
+        <span class="stat-label">HMP 在线</span>
+      </div>
+    </button>
+  </section>
+
+  <!-- ================= 工具栏 ================= -->
+  <section class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="searchInput" placeholder="搜索活动名称、起点、终点、服务器、登记人…" autocomplete="off">
+    </div>
+    <div class="filters" id="statusFilters" role="group" aria-label="按状态筛选">
+      <button type="button" class="chip is-active" data-filter="all">全部 <span class="chip-count" id="countAll">0</span></button>
+      <button type="button" class="chip" data-filter="pending">待执行 <span class="chip-count" id="countPending">0</span></button>
+      <button type="button" class="chip" data-filter="done">已完成 <span class="chip-count" id="countDone">0</span></button>
+    </div>
+    <div class="selects">
+      <button type="button" class="chip" id="batchBtn" hidden>批量</button>
+      <button type="button" class="chip" id="historyBtn">历史活动 <span class="chip-count" id="historyCount">0</span></button>
+      <button type="button" class="chip" id="viewToggle">日历</button>
+      <button type="button" class="chip trash-entry" id="trashBtn" hidden>
+        回收站
+        <span class="badge" id="trashBadge" hidden>0</span>
+      </button>
+      <label class="select">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+        <select id="sortSelect" aria-label="排序方式">
+          <option value="date-asc">日期：由早到晚</option>
+          <option value="date-desc">日期：由晚到早</option>
+          <option value="created-desc">最近登记</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <!-- ================= 批量操作 ================= -->
+  <section class="batch-bar" id="batchBar" hidden>
+    <span class="batch-count">已选 <b id="batchCount">0</b> 项</span>
+    <button type="button" class="btn ghost" id="batchSelectAll">全选本页</button>
+    <button type="button" class="btn ghost" id="batchDone">标记完成</button>
+    <button type="button" class="btn ghost" id="batchUndone">取消完成</button>
+    <button type="button" class="btn danger" id="batchDelete">移入回收站</button>
+    <button type="button" class="btn ghost" id="batchRestore" hidden>恢复</button>
+    <button type="button" class="btn danger" id="batchPurge" hidden>彻底删除</button>
+    <button type="button" class="btn ghost" id="batchExit">退出批量</button>
+  </section>
+
+  <!-- ================= 回收站提示 ================= -->
+  <section class="trash-banner" id="trashBanner" hidden>
+    <span><b>回收站</b>：这里是被删除的活动，可以恢复或彻底删除。</span>
+    <button type="button" class="btn ghost" id="trashBack">返回活动列表</button>
+  </section>
+
+  <!-- ================= 列表 ================= -->
+  <section id="list" class="list" aria-live="polite"></section>
+  <section id="historyView" class="history-view" hidden></section>
+
+  <div class="load-more">
+    <button type="button" class="btn ghost" id="loadMoreBtn" hidden>加载更多</button>
+  </div>
+
+  <div id="emptyState" class="empty" hidden>
+    <div class="empty-art" aria-hidden="true">
+      <svg viewBox="0 0 120 96" fill="none">
+        <rect x="10" y="14" width="100" height="72" rx="10" fill="#eef6f0" stroke="#cfe3d5" stroke-width="2"/>
+        <rect x="24" y="30" width="40" height="6" rx="3" fill="#bcd9c5"/>
+        <rect x="24" y="44" width="62" height="6" rx="3" fill="#d7e8dc"/>
+        <rect x="24" y="58" width="52" height="6" rx="3" fill="#d7e8dc"/>
+        <circle cx="92" cy="24" r="14" fill="#16a34a"/>
+        <path d="M92 17v14M85 24h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h3 id="emptyTitle">还没有活动记录</h3>
+    <p id="emptyText">点击「新增活动」，把第一场车队活动的信息登记进来。</p>
+    <button type="button" class="btn primary" id="emptyAddBtn">新增活动</button>
+  </div>
+</main>
+
+<footer id="siteFooter" class="site-footer"></footer>
+
+<!-- ================= 详情抽屉 ================= -->
+<div class="drawer-layer" id="drawerLayer" hidden>
+  <div class="drawer-backdrop" data-drawer-close></div>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div id="drawerContent"></div>
+  </aside>
+</div>
+
+<!-- ================= 新增 / 编辑表单 ================= -->
+<div class="modal-layer" id="formLayer" hidden>
+  <div class="modal-backdrop" data-form-close></div>
+  <form class="modal" id="activityForm" novalidate>
+    <header class="modal-head">
+      <div>
+        <h2 id="formTitle">新增活动</h2>
+        <p>按登记表填写活动信息，上传车位图与路线图后保存。</p>
+      </div>
+      <button type="button" class="icon-btn" data-form-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+
+    <div class="modal-body">
+      <div class="platform-tabs" id="platformTabs" role="tablist" aria-label="活动平台">
+        <button type="button" class="platform-tab is-active" data-platform="tmp">TMP</button>
+        <button type="button" class="platform-tab" data-platform="haulmp">HaulMP</button>
+      </div>
+
+      <div class="field">
+        <label for="f-name">活动名称 <b>*</b></label>
+        <input id="f-name" name="name" maxlength="120" placeholder="例如：Premium Events / 雪途公开" autocomplete="off">
+        <div class="name-suggest" id="nameSuggest" hidden></div>
+      </div>
+
+      <div class="row row-2">
+        <div class="field">
+          <label for="f-date">活动日期 <b>*</b></label>
+          <input id="f-date" name="date" type="date">
+        </div>
+        <div class="field">
+          <label for="f-server">服务器</label>
+          <select id="f-server" name="server">
+            <option value="">请选择服务器</option>
+            <option value="Simulation 1">Simulation 1</option>
+            <option value="Simulation 2">Simulation 2</option>
+            <option value="Simulation 3">Simulation 3</option>
+            <option value="Arcade">Arcade</option>
+            <option value="ProMods">ProMods</option>
+            <option value="Event Server">Event Server</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row row-2">
+        <div class="field">
+          <label for="f-departTime">发车时间</label>
+          <input id="f-departTime" name="departTime" type="time" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-yy">YY 号</label>
+          <select id="f-yy" name="yy">
+            <option value="246152">246152</option>
+            <option value="">不填写</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row row-3">
+        <div class="field">
+          <label for="f-distanceKm">公里数</label>
+          <div class="input-suffix">
+            <input id="f-distanceKm" name="distanceKm" type="number" min="0" step="1" placeholder="974">
+            <span>km</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-parkingSlot">车位号</label>
+          <div class="slot-input">
+            <select id="f-slotPrefix" name="slotPrefix" aria-label="车位字母">
+              <option value="">—</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+            <input id="f-parkingSlot" name="slotNumber" maxlength="120" placeholder="数字，如 1" autocomplete="off">
+          </div>
+          <div class="slot-preview" id="slotPreview">车位号：未填写</div>
+        </div>
+        <div class="field">
+          <label for="f-registrar">登记人</label>
+          <select id="f-registrar" name="registrar">
+            <option value="">未选择</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row row-2">
+        <div class="field">
+          <label for="f-startPoint">起点</label>
+          <input id="f-startPoint" name="startPoint" maxlength="80" placeholder="例如：TMPHQ" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-endPoint">终点</label>
+          <input id="f-endPoint" name="endPoint" maxlength="80" placeholder="例如：不莱梅" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="row row-2">
+        <div class="field">
+          <label>车位图 <span class="optional">最多 6 张</span></label>
+          <div class="drop multi" data-slot="parking" tabindex="0" role="button" aria-label="上传车位图">
+            <input type="file" accept="image/*" multiple hidden>
+            <div class="drop-empty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+              <strong>点击或拖拽图片</strong>
+              <span>JPG / PNG，可多张，自动压缩</span>
+            </div>
+            <div class="thumb-grid" data-thumbs></div>
+            <span class="drop-badge" hidden></span>
+          </div>
+        </div>
+        <div class="field">
+          <label>路线图 <span class="optional">最多 6 张</span></label>
+          <div class="drop multi" data-slot="route" tabindex="0" role="button" aria-label="上传路线图">
+            <input type="file" accept="image/*" multiple hidden>
+            <div class="drop-empty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+              <strong>点击或拖拽图片</strong>
+              <span>JPG / PNG，可多张，自动压缩</span>
+            </div>
+            <div class="thumb-grid" data-thumbs></div>
+            <span class="drop-badge" hidden></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row row-2">
+        <div class="field">
+          <label for="f-status">活动状态</label>
+          <select id="f-status" name="status">
+            <option value="published">已发布</option>
+            <option value="draft">草稿（仅管理可见）</option>
+            <option value="cancelled">已取消</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-notes">备注说明</label>
+        <textarea id="f-notes" name="notes" rows="3" maxlength="3000" placeholder="集合时间、车队要求、注意事项等"></textarea>
+      </div>
+    </div>
+
+    <footer class="modal-foot">
+      <span class="form-hint" id="formHint">带 <b>*</b> 为必填项</span>
+      <div class="modal-foot-actions">
+        <button type="button" class="btn ghost" data-form-close>取消</button>
+        <button type="submit" class="btn primary" id="submitBtn">保存活动</button>
+      </div>
+    </footer>
+  </form>
+</div>
+
+<!-- ================= 账号管理（管理员） ================= -->
+<div class="modal-layer" id="adminLayer" hidden>
+  <div class="modal-backdrop" data-admin-close></div>
+  <div class="modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <header class="modal-head">
+      <div>
+        <h2 id="adminTitle">账号管理</h2>
+        <p>审核注册申请，管理已通过的账号</p>
+      </div>
+      <button type="button" class="icon-btn" data-admin-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="admin-toolbar">
+      <label class="admin-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="adminSearch" placeholder="搜索账号、昵称…" autocomplete="off" aria-label="搜索账号">
+      </label>
+      <button type="button" class="btn ghost" id="adminRefreshBtn">刷新</button>
+      <button type="button" class="btn ghost" id="adminLogBtn">操作日志</button>
+    </div>
+    <div class="admin-log" id="adminLog" hidden></div>
+    <div class="modal-body" id="adminBody"></div>
+  </div>
+</div>
+
+<!-- ================= TMP 在线玩家地图 ================= -->
+<div class="modal-layer" id="onlineMapLayer" hidden>
+  <div class="modal-backdrop" data-map-close></div>
+  <div class="modal online-map-modal" role="dialog" aria-modal="true" aria-labelledby="onlineMapTitle">
+    <header class="modal-head">
+      <div>
+        <h2 id="onlineMapTitle">TMP 在线玩家地图</h2>
+        <p id="onlineMapSubtitle">实时读取 TruckersMP 玩家位置，搜索玩家可直接锁定</p>
+      </div>
+      <button type="button" class="icon-btn" data-map-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="modal-body online-map-body">
+      <div class="online-map-toolbar">
+        <select id="onlineMapServer" aria-label="选择服务器"></select>
+        <button type="button" class="btn ghost" id="onlineCompanyBtn">
+          <span class="company-dot"></span> 绿叶物流
+        </button>
+        <div class="online-map-search">
+          <input type="search" id="onlineMapSearch" placeholder="搜索玩家名称…" autocomplete="off" aria-label="搜索玩家">
+          <div class="online-map-results" id="onlineMapResults" hidden></div>
+        </div>
+        <button type="button" class="btn ghost" id="onlineMapRefresh">手动刷新</button>
+        <span class="online-map-hint">滚轮缩放 · 按住拖拽</span>
+        <span class="online-map-status" id="onlineMapStatus">加载中…</span>
+      </div>
+      <div class="online-map-wrap" id="onlineMapWrap">
+        <div class="online-map-canvas" id="onlineMapCanvas">
+          <canvas id="onlineMapCanvasImage" width="1800" height="2025" aria-label="欧洲地图"></canvas>
+          <div class="online-map-labels" id="onlineMapLabels"></div>
+          <div class="online-map-dots" id="onlineMapDots"></div>
+        </div>
+        <div class="online-map-empty" id="onlineMapEmpty">正在读取玩家位置…</div>
+      </div>
+      <div class="online-map-legend">
+        <span><i class="legend-dot player"></i> 其他玩家</span>
+        <span><i class="legend-dot company"></i> 绿叶物流</span>
+        <span id="onlineMapCount"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 背景图管理 ================= -->
+<div class="modal-layer" id="bgLayer" hidden>
+  <div class="modal-backdrop" data-bg-close></div>
+  <div class="modal notify-modal bg-modal" role="dialog" aria-modal="true" aria-labelledby="bgTitle">
+    <header class="modal-head">
+      <div>
+        <h2 id="bgTitle">背景图管理</h2>
+        <p>上传后会加入网站随机背景，刷新页面即可看到</p>
+      </div>
+      <button type="button" class="icon-btn" data-bg-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="modal-body">
+      <div class="bg-upload-row">
+        <label class="btn primary">上传背景图<input type="file" id="bgFile" accept="image/jpeg,image/png,image/webp" multiple hidden></label>
+        <span class="bg-hint" id="bgHint">支持 JPG / PNG / WebP，单张不超过 12MB</span>
+      </div>
+      <div class="bg-grid" id="bgGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 修改密码 ================= -->
+<div class="modal-layer" id="passwordLayer" hidden>
+  <div class="modal-backdrop" data-password-close></div>
+  <form class="modal password-modal" id="passwordForm" novalidate>
+    <header class="modal-head">
+      <div>
+        <h2>修改密码</h2>
+        <p>输入当前密码，再设置一个新密码</p>
+      </div>
+      <button type="button" class="icon-btn" data-password-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="modal-body">
+      <div class="field">
+        <label for="pw-old">原密码</label>
+        <input id="pw-old" name="oldPassword" type="password" autocomplete="current-password" placeholder="请输入当前密码">
+      </div>
+      <div class="field">
+        <label for="pw-new">新密码</label>
+        <input id="pw-new" name="newPassword" type="password" autocomplete="new-password" placeholder="6–64 位">
+        <div class="pw-meter" id="pwMeter" hidden><i></i><small></small></div>
+      </div>
+      <div class="field">
+        <label for="pw-new2">确认新密码</label>
+        <input id="pw-new2" name="newPassword2" type="password" autocomplete="new-password" placeholder="再输一次">
+      </div>
+      <p class="form-error" id="passwordError" role="alert" hidden></p>
+    </div>
+    <footer class="modal-foot">
+      <span class="form-hint">密码以 scrypt 哈希保存</span>
+      <div class="modal-foot-actions">
+        <button type="button" class="btn ghost" data-password-close>取消</button>
+        <button type="submit" class="btn primary" id="passwordSubmit">保存</button>
+      </div>
+    </footer>
+  </form>
+</div>
+
+<!-- ================= 今日活动通知 ================= -->
+<div class="modal-layer" id="notifyLayer" hidden>
+  <div class="modal-backdrop" data-notify-close></div>
+  <div class="modal notify-modal message-modal" role="dialog" aria-modal="true" aria-labelledby="notifyTitle">
+    <header class="modal-head">
+      <div>
+        <h2 id="notifyTitle">消息通知</h2>
+        <p id="notifySub">今日通知与群公告</p>
+      </div>
+      <button type="button" class="icon-btn" data-notify-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="modal-body">
+      <div class="message-tabs" role="tablist">
+        <button type="button" class="message-tab is-active" data-message-tab="notify">今日通知</button>
+        <button type="button" class="message-tab" data-message-tab="notice">群公告</button>
+      </div>
+
+      <div id="notifyPanel">
+        <div class="notice-groups" id="notifyGroups"></div>
+        <textarea class="notify-text" id="notifyText" spellcheck="false" rows="14" placeholder="正在读取今天活动…"></textarea>
+        <p class="notify-hint" id="notifyHint"></p>
+        <div class="notify-log" id="notifyLog" hidden></div>
+      </div>
+
+      <div id="noticePanel" hidden>
+        <div class="notice-groups" id="noticeGroups"></div>
+        <label class="notice-label" for="noticeContent">公告内容</label>
+        <textarea id="noticeContent" rows="8" placeholder="请输入公告内容…"></textarea>
+
+        <label class="notice-label" for="noticeImageSelect">公告图片</label>
+        <div class="notice-image-row">
+          <select id="noticeImageSelect"><option value="">不带图片</option></select>
+          <label class="btn ghost notice-image-upload">
+            上传图片
+            <input type="file" id="noticeImageUpload" accept="image/*" hidden>
+          </label>
+          <button type="button" class="btn ghost" id="noticeImageDefault">设为自动默认</button>
+          <button type="button" class="btn ghost" id="noticeImageDelete">删除</button>
+        </div>
+        <img class="notice-image-preview" id="noticeImagePreview" alt="" hidden>
+
+        <label class="notice-pin"><input type="checkbox" id="noticePinned" checked> 置顶这条公告</label>
+        <p class="notice-hint" id="noticeHint"></p>
+        <div class="notice-actions message-foot">
+          <button type="button" class="btn ghost" id="noticeTemplateBtn">改公告模板</button>
+          <button type="button" class="btn danger" id="noticeDelete">删除今日公告</button>
+          <span class="foot-spacer"></span>
+          <button type="button" class="btn ghost" data-notify-close>取消</button>
+          <button type="button" class="btn primary" id="noticeSend">发送公告</button>
+        </div>
+      </div>
+    </div>
+    <footer class="modal-foot message-foot" id="notifyFooter">
+      <button type="button" class="btn ghost" id="notifyLogBtn">发送记录</button>
+      <button type="button" class="btn ghost" id="notifyTemplateBtn">改通知模板</button>
+      <span class="foot-spacer"></span>
+      <button type="button" class="btn ghost" id="notifyCopy">复制文案</button>
+      <button type="button" class="btn primary" id="notifySend" hidden>发送到 QQ 群</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ================= 编辑通知模板 ================= -->
+<div class="modal-layer" id="templateLayer" hidden>
+  <div class="modal-backdrop" data-template-close></div>
+  <div class="modal notify-modal" role="dialog" aria-modal="true" aria-labelledby="templateTitle">
+    <header class="modal-head">
+      <div>
+        <h2 id="templateTitle">编辑通知模板</h2>
+        <p id="templateSub">保存后立即生效，不需要重启</p>
+      </div>
+      <button type="button" class="icon-btn" data-template-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="modal-body">
+      <textarea class="template-textarea" id="templateText" spellcheck="false" placeholder="在这里编辑通知和公告文案…"></textarea>
+      <p class="notify-hint">
+        可用占位符：<code>{{dateCN}}</code> 10月24日 · <code>{{date}}</code> 2026-10-24 · <code>{{weekday}}</code> 周六 ·
+        <code>{{name}}</code> 活动名称 · <code>{{server}}</code> 服务器 · <code>{{time}}</code> 发车时间 ·
+        <code>{{yy}}</code> YY · <code>{{km}}</code> 公里数 · <code>{{start}}</code> 起点 · <code>{{end}}</code> 终点 ·
+        <code>{{slot}}</code> 车位 · <code>{{registrar}}</code> 登记人 · <code>{{notes}}</code> 备注 ·
+        <code>{{link}}</code> 公开活动页链接 · <code>{{site}}</code> 网站名 · <code>{{count}}</code> 场次数
+      </p>
+      <p class="notify-hint">今日通知和群公告共用这一套模板；每场活动渲染一段，多个活动之间自动空一行，没填的字段会自动省略整行。</p>
+      <p class="notify-hint">模板保存在服务器 <code>data/notice-template.txt</code>，也可以在宝塔文件管理器里直接改。</p>
+      <p class="form-error" id="templateError" role="alert" hidden></p>
+    </div>
+    <footer class="modal-foot">
+      <div class="modal-foot-actions">
+        <button type="button" class="btn ghost" id="templateReset">恢复当前默认</button>
+        <button type="button" class="btn ghost" data-template-close>取消</button>
+        <button type="button" class="btn primary" id="templateSave">保存模板</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ================= TMP 近期活动 ================= -->
+<div class="modal-layer" id="tmpLayer" hidden>
+  <div class="modal-backdrop" data-tmp-close></div>
+  <div class="modal tmp-modal" role="dialog" aria-modal="true" aria-labelledby="tmpTitle">
+    <header class="modal-head">
+      <div>
+        <h2 id="tmpTitle">TMP 近期活动</h2>
+        <p>来自 TruckersMP 官网，按开始时间排序</p>
+      </div>
+      <button type="button" class="icon-btn" data-tmp-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="modal-body">
+      <div class="tmp-toolbar">
+        <span id="tmpUpdated">加载中…</span>
+        <button type="button" class="btn ghost" id="tmpRefresh">刷新</button>
+      </div>
+      <div class="tmp-grid" id="tmpList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 数据库维护 ================= -->
+<div class="modal-layer" id="dbLayer" hidden>
+  <div class="modal-backdrop" data-db-close></div>
+  <div class="modal db-modal" role="dialog" aria-modal="true" aria-labelledby="dbTitle">
+    <header class="modal-head">
+      <div>
+        <h2 id="dbTitle">数据库维护</h2>
+        <p>查看数据库大小，执行检查、优化、压缩和备份</p>
+      </div>
+      <button type="button" class="icon-btn" data-db-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="modal-body">
+      <div class="db-stats" id="dbStats"></div>
+      <div class="db-actions">
+        <button type="button" class="btn ghost" data-db-action="check">完整性检查</button>
+        <button type="button" class="btn ghost" data-db-action="optimize">优化</button>
+        <button type="button" class="btn ghost" data-db-action="vacuum">压缩数据库</button>
+        <button type="button" class="btn" data-db-action="backup">立即备份</button>
+      </div>
+      <p class="db-result" id="dbResult" hidden></p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn primary" data-db-close>关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 数据备份 / 恢复 ================= -->
+<div class="modal-layer" id="backupLayer" hidden>
+  <div class="modal-backdrop" data-backup-close></div>
+  <div class="modal backup-modal" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
+    <header class="modal-head">
+      <div>
+        <h2 id="backupTitle">数据备份与恢复</h2>
+        <p>备份保存在服务器的 data/backups/，恢复前会自动再备份一次当前数据</p>
+      </div>
+      <button type="button" class="icon-btn" data-backup-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="modal-body">
+      <div class="backup-actions">
+        <button type="button" class="btn" id="backupCreate">立即备份</button>
+        <label class="btn ghost backup-upload">
+          上传备份文件
+          <input type="file" id="backupUpload" accept=".db" hidden>
+        </label>
+        <button type="button" class="btn ghost" id="dbMaintainBtn">数据库维护</button>
+      </div>
+      <p class="backup-hint" id="backupHint"></p>
+      <div class="backup-list" id="backupList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 活动日历（弹窗） ================= -->
+<div class="modal-layer" id="calendarLayer" hidden>
+  <div class="modal-backdrop" data-calendar-close></div>
+  <div class="modal calendar-modal" role="dialog" aria-modal="true" aria-labelledby="calendarTitle">
+    <header class="modal-head">
+      <div>
+        <h2 id="calendarTitle">活动日历</h2>
+        <p>点日期查看当天活动，点活动打开详情</p>
+      </div>
+      <button type="button" class="icon-btn" data-calendar-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="modal-body">
+      <section class="calendar" id="calendar"></section>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 确认框 / 大图 / 提示 ================= -->
+<div class="lightbox" id="lightbox" hidden>
+  <button type="button" class="lightbox-close" aria-label="关闭大图">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <figure>
+    <img id="lightboxImg" alt="">
+    <figcaption id="lightboxCap"></figcaption>
+  </figure>
+</div>
+
+<div class="confirm-layer" id="confirmLayer" hidden>
+  <div class="modal-backdrop" data-confirm-cancel></div>
+  <div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">确认删除这条活动？</h3>
+    <p id="confirmText">删除后无法恢复，关联的车位图、路线图也会一并删除。</p>
+    <div class="confirm-actions">
+      <button type="button" class="btn ghost" data-confirm-cancel>取消</button>
+      <button type="button" class="btn danger" id="confirmOk">删除</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" role="status" aria-live="polite"></div>
+
+<script src="/guard.js"></script>
+<script src="/app.js?v=2.12.0"></script>
+<script src="/footer.js?v=2"></script>
+
+</body>
+</html>

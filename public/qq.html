@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#146b3a">
+<title>加 QQ 好友 · 绿叶物流活动管理平台</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/login.css">
+<link rel="stylesheet" href="/footer.css">
+<style>
+  .qq-profile { text-align: center; }
+  .qq-profile .qq-avatar-big {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e9f5ed;
+    margin: 6px auto 10px;
+    display: block;
+  }
+  .qq-profile .qq-number {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    margin: 4px 0 6px;
+  }
+  .qq-profile .qq-tip { margin: 10px 0 0; font-size: 12.5px; line-height: 1.6; color: #6b7a70; }
+  .qq-profile .btn-row { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+  .qq-profile .link-button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+  .qq-profile a.submit { background: #fff; color: #12833d; border: 1px solid #cfe3d5; }
+  .qq-profile .loading { color: #12833d; font-size: 13px; margin: 8px 0 0; }
+  .qq-profile .qq-alt { margin: 10px 0 0; font-size: 12px; color: #94a29a; }
+  .qq-profile .qq-alt a { color: #6b7a70; text-decoration: underline; text-underline-offset: 2px; }
+  .qq-profile .qq-alt a:hover { color: #16a34a; }
+</style>
+  <script src="/theme-glass.js?v=2"></script>
+  <link rel="stylesheet" href="/theme-glass.css?v=19">
+</head>
+<body>
+<main class="login-wrap">
+  <div class="login-card qq-profile">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><img src="/logo.png" alt=""></span>
+      <span class="brand-text"><strong>绿叶物流</strong><small>活动管理平台</small></span>
+    </div>
+
+    <h1>加 QQ 好友</h1>
+    <p class="sub">点下面的按钮，在 QQ 里加好友</p>
+
+    <img class="qq-avatar-big" id="avatar" alt="">
+    <div class="qq-number" id="qqNumber">—</div>
+    <p class="loading" id="loadingText">点按钮没反应时，用网页版或复制 QQ 号</p>
+
+    <div class="btn-row">
+      <button type="button" class="submit" id="openBtn">打开 QQ 加好友</button>
+      <a class="submit link-button" id="webAddLink" href="#" target="_blank" rel="noopener">QQ 网页版加好友</a>
+      <button type="button" class="submit link-button" id="copyBtn">复制 QQ 号</button>
+    </div>
+
+    <p class="qq-alt">
+      <a href="#" id="oldBtn">还是打不开？试试旧版唤起方式</a>
+    </p>
+
+    <p class="qq-tip" id="tip">
+      电脑需已登录新版 QQ；没反应可点「旧版唤起方式」，或复制号码手动添加。
+    </p>
+  </div>
+</main>
+
+<footer id="miniFooter" class="mini-footer"></footer>
+<script src="/footer.js?v=2"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var uin = String(params.get('uin') || '').trim();
+  var numberEl = document.getElementById('qqNumber');
+  var avatar = document.getElementById('avatar');
+  var tip = document.getElementById('tip');
+
+  if (!/^[1-9]\d{4,11}$/.test(uin)) {
+    numberEl.textContent = 'QQ 号不正确';
+    document.getElementById('openBtn').disabled = true;
+    document.getElementById('copyBtn').disabled = true;
+    return;
+  }
+
+  numberEl.textContent = uin;
+  avatar.src = 'https://q1.qlogo.cn/g?b=qq&nk=' + encodeURIComponent(uin) + '&s=140';
+  avatar.onerror = function () { avatar.style.display = 'none'; };
+
+  function isMobile() {
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  }
+
+  // 新版 QQNT 深链接：直接打开资料卡（带加好友按钮）
+  function ntqqUrl() {
+    var paramsJson = JSON.stringify({ uin: uin, sourceType: 'QrCodeShareBuddyLink' });
+    return 'tencent://ntqq-open?subCmd=profile&action=openMiniBuddyProfile&actionParams='
+      + encodeURIComponent(paramsJson);
+  }
+
+  // 旧版 QQ 的加好友协议
+  function legacyUrl() {
+    return 'tencent://AddContact/?fromId=45&fromSubId=1&subcmd=all&uin='
+      + encodeURIComponent(uin) + '&fuin=' + encodeURIComponent(uin);
+  }
+
+  function mobileUrl() {
+    return 'mqqapi://card/show_pslcard?src_type=internal&version=1&uin='
+      + encodeURIComponent(uin) + '&card_type=friend';
+  }
+
+  function openQQ(legacy) {
+    if (isMobile()) {
+      location.href = mobileUrl();
+      return;
+    }
+    location.href = legacy ? legacyUrl() : ntqqUrl();
+  }
+
+  document.getElementById('openBtn').addEventListener('click', function () {
+    openQQ(false);
+  });
+
+  document.getElementById('oldBtn').addEventListener('click', function (event) {
+    event.preventDefault();
+    openQQ(true);
+  });
+
+  document.getElementById('webAddLink').href = 'https://wpa.qq.com/msgrd?v=3&uin='
+    + encodeURIComponent(uin) + '&site=qq&menu=yes';
+
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var done = function () { tip.textContent = 'QQ 号已复制，去 QQ 里搜索添加即可。'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(uin).then(done, function () {});
+    } else {
+      var area = document.createElement('textarea');
+      area.value = uin;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>

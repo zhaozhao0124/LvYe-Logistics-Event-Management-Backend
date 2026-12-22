@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#146b3a">
+<title>申请账号 · 绿叶物流活动管理平台</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/login.css?v=32">
+<link rel="stylesheet" href="/footer.css">
+  <script src="/theme-glass.js?v=2"></script>
+  <link rel="stylesheet" href="/theme-glass.css?v=30">
+<style>html.cx-preload body{visibility:hidden}</style>
+<script>if (new URLSearchParams(location.search).get('platform') === 'chuxin') document.documentElement.classList.add('cx-preload');</script>
+</head>
+<body>
+<main class="login-wrap">
+  <form class="login-card" id="registerForm" novalidate>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <img id="brandLogo" src="/logo.png" alt="">
+      </span>
+      <span class="brand-text">
+        <strong id="brandName">绿叶物流</strong>
+        <small id="brandSub">活动管理平台</small>
+      </span>
+    </div>
+
+    <h1 id="pageTitle">申请账号</h1>
+    <p class="sub" id="pageSub">用 QQ 号注册，提交后需管理员审核才能登录</p>
+
+    <div class="field">
+      <label for="username" id="usernameLabel">账号（QQ 号）</label>
+      <input id="username" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" inputmode="numeric" maxlength="12" placeholder="例如：123456789" required>
+      <p class="qq-status" id="qqStatus" hidden></p>
+      <div class="qq-card" id="qqInfo" hidden>
+        <img class="qq-avatar" id="qqAvatar" alt="" referrerpolicy="no-referrer">
+        <div class="qq-info">
+          <strong id="qqNickname">—</strong>
+          <small id="qqNumber">—</small>
+        </div>
+        <span class="qq-badge">已验证</span>
+      </div>
+    </div>
+
+    <div class="field" id="displayNameField">
+      <label for="displayName">昵称 / 车队 <span class="optional">选填</span></label>
+      <input id="displayName" name="displayName" maxlength="20" placeholder="例如：绿叶-凌云" autocomplete="off">
+      <p class="name-hint">2–20 位，可用中文、字母、数字、空格和 · - _</p>
+      <p class="qq-status bad" id="nameError" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="password">密码</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" placeholder="至少 6 位" required>
+      <div class="pw-meter" id="pwMeter" hidden><i></i><small></small></div>
+    </div>
+
+    <div class="field">
+      <label for="password2">确认密码</label>
+      <input id="password2" name="password2" type="password" autocomplete="new-password" placeholder="再输一次" required>
+    </div>
+
+    <div id="chuxinFields" hidden>
+      <div class="field">
+        <label for="qq">QQ号</label>
+        <input id="qq" maxlength="12" inputmode="numeric" placeholder="请输入 QQ 号">
+      </div>
+      <div class="field">
+        <label for="teamCode">车队编号</label>
+        <input id="teamCode" maxlength="30" placeholder="例如：C001">
+      </div>
+      <div class="field">
+        <label for="position">车队职位</label>
+        <input id="position" maxlength="30" placeholder="例如：队员">
+      </div>
+      <div class="field">
+        <label for="hmpId">HMP ID</label>
+        <input id="hmpId" maxlength="40" placeholder="必填" required>
+      </div>
+    </div>
+
+    <label class="agree-row">
+      <input type="checkbox" id="agree">
+      <span>我已阅读并同意 <a href="/terms.html" target="_blank" rel="noopener">服务条款</a> 和 <a href="/privacy.html" target="_blank" rel="noopener">隐私政策</a></span>
+    </label>
+
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <button type="submit" class="submit" id="submitBtn">提交申请</button>
+
+    <p class="hint">已有账号？<a href="/login.html">返回登录</a></p>
+  </form>
+
+  <div class="login-card success-card" id="successCard" hidden>
+    <div class="success-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+    </div>
+    <h1 id="successTitle">申请已提交</h1>
+    <p class="sub" id="successSub">管理员审核通过后，就可以用这个账号登录了。</p>
+    <a class="submit link-button" id="backLogin" href="/login.html">返回登录</a>
+  </div>
+</main>
+
+<script>
+(function () {
+  if (new URLSearchParams(location.search).get('platform') !== 'chuxin') return;
+
+  document.body.dataset.platform = 'chuxin';
+  document.title = '申请账号 · FIRST LOVE 初恋车队接档器';
+
+  var icon = document.querySelector('link[rel="icon"]');
+  if (icon) icon.href = '/chuxin-logo.jpg?v=2';
+  var brandLogo = document.getElementById('brandLogo');
+  if (brandLogo) brandLogo.src = '/chuxin-logo.jpg?v=2';
+  document.getElementById('brandName').textContent = '初恋车队';
+  document.getElementById('brandSub').textContent = 'FIRST LOVE';
+  document.getElementById('pageTitle').textContent = '申请账号';
+  document.getElementById('pageSub').textContent = '填写账号和接档器信息，提交后需管理员审核';
+  document.getElementById('usernameLabel').textContent = '账号';
+
+  var username = document.getElementById('username');
+  username.removeAttribute('inputmode');
+  username.maxLength = 24;
+  username.placeholder = '请输入账号';
+
+  var displayNameField = document.getElementById('displayNameField');
+  var chuxinFields = document.getElementById('chuxinFields');
+  chuxinFields.hidden = false;
+  chuxinFields.style.display = 'grid';
+  chuxinFields.style.gridTemplateColumns = '1fr 1fr';
+  chuxinFields.style.gap = '12px 14px';
+  chuxinFields.style.marginBottom = '14px';
+  chuxinFields.querySelectorAll('.field').forEach(function (field) {
+    field.style.marginBottom = '0';
+  });
+  chuxinFields.insertBefore(displayNameField, chuxinFields.firstChild);
+  document.getElementById('displayName').placeholder = '初恋车队-半仙';
+  displayNameField.querySelector('label').textContent = '昵称';
+
+  var qqField = document.getElementById('qq').closest('.field');
+  qqField.appendChild(document.getElementById('qqStatus'));
+  qqField.appendChild(document.getElementById('qqInfo'));
+
+  var form = document.getElementById('registerForm');
+  form.style.width = 'min(640px, 94vw)';
+  form.style.maxWidth = '640px';
+  var wrap = document.querySelector('.login-wrap');
+  if (wrap) wrap.style.width = 'min(680px, 94vw)';
+
+  document.getElementById('successTitle').textContent = '申请已提交';
+  document.getElementById('successSub').textContent = '注册申请已提交，请等待管理员在后台通过。';
+  var back = document.getElementById('backLogin');
+  if (back) back.href = '/login.html?platform=chuxin';
+  var hintLink = document.querySelector('p.hint a');
+  if (hintLink) hintLink.href = '/login.html?platform=chuxin';
+  document.documentElement.classList.remove('cx-preload');
+})();
+</script>
+
+<footer id="miniFooter" class="mini-footer"></footer>
+<script src="/guard.js"></script>
+<script src="/register.js?v=20261213h"></script>
+
+</body>
+</html>

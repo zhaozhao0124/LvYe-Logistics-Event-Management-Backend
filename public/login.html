@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#146b3a">
+<title>登录 · 绿叶物流活动管理平台</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/login.css?v=8">
+<link rel="stylesheet" href="/footer.css">
+  <script src="/theme-glass.js?v=2"></script>
+  <link rel="stylesheet" href="/theme-glass.css?v=30">
+</head>
+<body>
+<main class="login-wrap">
+  <form class="login-card" id="loginForm" novalidate>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <img id="brandLogo" src="/logo.png" alt="">
+        <img id="brandChuxinLogo" src="/chuxin-logo.jpg?v=2" alt="" hidden>
+      </span>
+      <span class="brand-text">
+        <strong id="brandName">绿叶物流</strong>
+        <small id="brandSub">活动管理平台</small>
+      </span>
+    </div>
+
+    <div class="platform-select" id="platformSelect" role="tablist" aria-label="选择登录平台">
+      <span class="platform-thumb" aria-hidden="true"></span>
+      <button type="button" class="platform-choice is-active" data-platform="lvye" role="tab" aria-selected="true">
+        <strong>绿叶物流</strong>
+        <span>活动管理平台</span>
+      </button>
+      <button type="button" class="platform-choice" data-platform="chuxin" role="tab" aria-selected="false">
+        <strong>初恋车队</strong>
+        <span>接档器管理平台</span>
+      </button>
+    </div>
+
+    <h1>登录</h1>
+    <p class="sub" id="loginSub">请使用主管理 / 管理 / 只读账号登录</p>
+
+    <div class="field">
+      <label for="username">账号</label>
+      <input id="username" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="请输入账号" required>
+      <div class="qq-card" id="qqInfo" hidden>
+        <img class="qq-avatar" id="qqAvatar" alt="" referrerpolicy="no-referrer">
+        <div class="qq-info">
+          <strong id="qqNickname">—</strong>
+          <small id="qqNumber">—</small>
+        </div>
+        <span class="qq-badge" id="qqBadge">已验证</span>
+      </div>
+      <p class="account-hint" id="accountHint" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="password">密码</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+    </div>
+
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <button type="submit" class="submit" id="submitBtn">登 录</button>
+
+    <p class="hint" id="loginHint">还没有账号？<a id="registerLink" href="/register.html">申请账号</a> · 忘记密码？<a id="forgotLink" href="/forgot.html">申请重置</a></p>
+  </form>
+</main>
+
+<footer id="miniFooter" class="mini-footer"></footer>
+<script src="/guard.js"></script>
+<script src="/login.js?v=9"></script>
+<script src="/footer.js?v=2"></script>
+
+</body>
+</html>

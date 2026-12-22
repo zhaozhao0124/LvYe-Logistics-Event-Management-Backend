@@ -1,0 +1,355 @@
+:root {
+  --green: #16a34a;
+  --green-dark: #12833d;
+  --green-deep: #0f4a29;
+  --ink: #16211a;
+  --muted: #6b7a70;
+  --line: #dde6df;
+  --font: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: var(--font);
+  color: var(--ink);
+  background:
+    radial-gradient(800px 420px at 78% -10%, #dff0e4 0%, rgba(223, 240, 228, 0) 62%),
+    radial-gradient(620px 360px at 8% 102%, #e7f2e9 0%, rgba(231, 242, 233, 0) 60%),
+    #f4f6f3;
+}
+
+.login-wrap { width: min(400px, 100%); }
+
+.login-card {
+  background: #fff;
+  border: 1px solid #e3e9e3;
+  border-radius: 20px;
+  padding: 32px 30px 26px;
+  box-shadow: 0 24px 48px -22px rgba(12, 30, 18, .28), 0 4px 12px -6px rgba(12, 30, 18, .08);
+  animation: rise .35s cubic-bezier(.22, .8, .3, 1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.brand { display: flex; align-items: center; gap: 11px; margin-bottom: 26px; }
+
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(18, 38, 25, .05));
+}
+.brand-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-text strong { font-size: 16px; letter-spacing: .04em; }
+.brand-text small { font-size: 11px; color: var(--muted); letter-spacing: .16em; margin-top: 2px; }
+
+h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: .02em; }
+.sub { margin: 0 0 22px; font-size: 13px; color: var(--muted); }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field label { font-size: 12.5px; font-weight: 600; color: #3d4a41; letter-spacing: .02em; }
+
+.field input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #d2dcd4;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 14.5px;
+  color: var(--ink);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.field input::placeholder { color: #a7b3aa; }
+.field input:focus {
+  outline: none;
+  border-color: #8fcfaa;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, .13);
+}
+.field input:disabled { background: #f6f8f6; color: #98a59c; }
+
+.error {
+  margin: 4px 0 12px;
+  padding: 9px 12px;
+  border: 1px solid #f4d3ce;
+  border-radius: 9px;
+  background: #fef3f1;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.submit {
+  width: 100%;
+  height: 46px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(175deg, #1aab52, #12833d);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(10, 60, 30, .28), 0 10px 20px -12px rgba(18, 131, 61, .9);
+  transition: background .15s ease, transform .12s ease, opacity .15s ease;
+}
+.submit:hover { background: linear-gradient(175deg, #1cb95a, #0f7a39); }
+.submit:active { transform: translateY(1px); }
+.submit:disabled { opacity: .65; cursor: progress; }
+
+.hint { margin: 18px 0 0; text-align: center; font-size: 12px; color: #94a29a; }
+.hint a { color: #12833d; font-weight: 600; text-decoration: none; }
+.hint a:hover { text-decoration: underline; }
+
+.optional { font-weight: 400; color: #94a29a; font-size: 11.5px; margin-left: 2px; }
+
+.success-card { text-align: center; }
+.success-icon {
+  width: 56px;
+  height: 56px;
+  margin: 2px auto 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e9f5ed;
+  color: #12833d;
+}
+.success-icon svg { width: 28px; height: 28px; }
+.success-card .sub { margin-bottom: 22px; }
+.link-button { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+
+@media (max-width: 420px) {
+  .login-card { padding: 26px 20px 22px; border-radius: 16px; }
+  h1 { font-size: 22px; }
+}
+
+/* 禁止拖拽图片保存 */
+img { -webkit-user-drag: none; user-select: none; }
+
+/* QQ 号校验提示 */
+.qq-status { margin: 7px 0 0; font-size: 12px; line-height: 1.5; color: #6b7a70; }
+.qq-status.ok { color: #15803d; }
+.qq-status.bad { color: #b42318; }
+
+/* 已验证 QQ 信息卡片 */
+.qq-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border: 1px solid #d9ecdf;
+  border-radius: 10px;
+  background: #f4fbf6;
+}
+.qq-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e5efe8;
+  flex: 0 0 auto;
+}
+.qq-info { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+.qq-info strong {
+  font-size: 13px;
+  color: #14532d;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qq-info small { font-size: 11.5px; color: #6b7a70; }
+.qq-badge {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e3f4e8;
+  color: #15803d;
+  font-size: 11px;
+  white-space: nowrap;
+}.qq-card[hidden] { display: none; }
+.qq-info strong.empty { color: #94a29a; font-weight: 500; }
+.qq-info small { font-variant-numeric: tabular-nums; letter-spacing: .2px; }/* 昵称 / 车队 输入规则 */
+.name-hint { margin: 6px 0 0; font-size: 11.5px; color: #94a29a; }
+#nameError { margin-top: 4px; }.pw-meter { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.pw-meter i { display: block; height: 5px; border-radius: 999px; background: #e2e9e3; overflow: hidden; }
+.pw-meter i::after { content: ''; display: block; height: 100%; width: 0; background: #b42318; transition: width .2s, background .2s; }
+.pw-meter[data-level="1"] i::after { width: 33%; background: #b42318; }
+.pw-meter[data-level="2"] i::after { width: 66%; background: #b45309; }
+.pw-meter[data-level="3"] i::after { width: 100%; background: #16a34a; }
+.pw-meter small { font-size: 11.5px; color: #94a29a; }.account-hint { margin: 7px 0 0; font-size: 12px; color: #b42318; line-height: 1.5; }
+/* 注册同意条款 */
+.agree-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 2px 0 12px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #6b7a70;
+  cursor: pointer;
+}
+.agree-row input { width: 15px; height: 15px; margin-top: 2px; accent-color: #16a34a; flex: none; }
+.agree-row a { color: #12833d; text-decoration: underline; text-underline-offset: 2px; }
+.agree-row a:hover { color: #16a34a; }
+/* 平台选择 */
+.platform-select {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.platform-choice {
+  min-height: 56px;
+  padding: 9px 10px;
+  border: 1px solid #dce6df;
+  border-radius: 11px;
+  background: #f7faf8;
+  color: #425249;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.platform-choice strong { display: block; font-size: 13px; color: #1b2b21; margin-bottom: 2px; }
+.platform-choice span { display: block; font-size: 10px; color: #7a8b80; letter-spacing: .04em; }
+.platform-choice:hover { border-color: #b9d8c4; }
+.platform-choice.is-active {
+  border-color: var(--green);
+  background: #edf8f1;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, .09);
+}
+.platform-choice.is-active strong { color: var(--green-dark); }
+
+body[data-platform="chuxin"] { --green: #e11d48; --green-dark: #be123c; --green-deep: #7f102c; }
+body[data-platform="chuxin"] .platform-choice.is-active {
+  border-color: #e11d48;
+  background: #fff1f4;
+  box-shadow: 0 0 0 2px rgba(225, 29, 72, .08);
+}
+body[data-platform="chuxin"] .platform-choice.is-active strong { color: #be123c; }
+body[data-platform="chuxin"] .brand-mark { border-color: #f4c7d3; background: #fff5f7; }
+body[data-platform="chuxin"] .brand-mark b { color: #be123c; }
+body[data-platform="chuxin"] .submit { background: #be123c; }
+
+.brand-mark b {
+  font-family: "Microsoft YaHei UI", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--green-dark);
+}
+.brand-mark img[hidden],
+.brand-mark b[hidden],
+#loginHint[hidden] { display: none !important; }
+/* 平台切换滑块 */
+.login-card .brand { margin-bottom: 18px; }
+.platform-select {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 4px;
+  margin: 0 0 22px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 16px;
+  background: rgba(255,255,255,.045);
+  overflow: hidden;
+}
+.platform-thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  height: calc(100% - 8px);
+  border-radius: 12px;
+  border: 1px solid rgba(143, 230, 177, .22);
+  background: linear-gradient(135deg, rgba(111, 242, 176, .16), rgba(255,255,255,.07));
+  box-shadow: 0 4px 14px -8px rgba(0,0,0,.7);
+  transition: transform .28s cubic-bezier(.22,.8,.3,1), background .28s, border-color .28s;
+  pointer-events: none;
+}
+.platform-select[data-active="chuxin"] .platform-thumb {
+  transform: translateX(100%);
+  border-color: rgba(255, 113, 133, .28);
+  background: linear-gradient(135deg, rgba(255, 113, 133, .17), rgba(255,255,255,.07));
+}
+.platform-choice {
+  position: relative;
+  z-index: 1;
+  min-height: 46px;
+  padding: 7px 6px;
+  border: 0 !important;
+  border-radius: 12px;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #9fb8aa;
+  text-align: center;
+}
+.platform-choice strong { font-size: 13px; color: #b8cdc1; margin-bottom: 1px; }
+.platform-choice span { font-size: 9.5px; color: #7f988a; letter-spacing: .02em; }
+.platform-choice:hover { background: transparent !important; }
+.platform-choice.is-active strong { color: #effff6; }
+.platform-choice.is-active span { color: #a9d8bd; }
+body[data-platform="chuxin"] .platform-choice.is-active span { color: #f3b8c4; }
+body[data-platform="chuxin"] .platform-choice.is-active strong { color: #effff6; }
+/* 初恋车队图标：原图满铺，不要白色边框 */
+body[data-platform="chuxin"] .brand-mark {
+  background: #05070b;
+  border-color: transparent;
+  box-shadow: 0 5px 14px -8px rgba(0,0,0,.6);
+  padding: 0;
+}
+body[data-platform="chuxin"] .brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+/* 初恋车队品牌图标：内嵌图片，避免破图和白边 */
+body[data-platform="chuxin"] .brand-mark {
+  background-image: url("data:image/jpeg;base64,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") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-color: #05070b !important;
+  border-color: transparent !important;
+}
+#brandChuxinLogo { display: none !important; }
+/* 初恋车队注册：双列布局 */
+[hidden] { display: none !important; }
+#chuxinFields[hidden] { display: none !important; }
+#chuxinFields:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+  margin-bottom: 14px;
+}
+#chuxinFields .field { margin: 0; }
+#chuxinFields .qq-card { margin-top: 8px; }
+body[data-platform="chuxin"] #registerForm.login-card {
+  width: min(640px, 94vw);
+  max-width: 640px;
+}
+@media (max-width: 600px) {
+  #chuxinFields:not([hidden]) { grid-template-columns: 1fr; }
+}

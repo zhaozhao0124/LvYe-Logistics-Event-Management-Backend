@@ -1,0 +1,40 @@
+# --- 本地机密配置 ---
+/config.json
+/config.local.json
+.env
+.env.*
+!.env.example
+
+# --- 生产数据：账号、活动、上传图片、存档、SQLite、备份、日志 ---
+/data/
+/备份/
+/backups/
+
+# --- 二进制安装包（建议改走 GitHub Releases）---
+/public/downloads/*.exe
+
+# --- 本地诊断、运行产物与临时文件 ---
+/.acl-recovery/
+*.log
+/logs/
+*.pid
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.tmp
+*.bak
+*~
+
+# --- 依赖与缓存 ---
+/node_modules/
+/.npm/
+/.cache/
+
+# --- 编辑器 / 操作系统 ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

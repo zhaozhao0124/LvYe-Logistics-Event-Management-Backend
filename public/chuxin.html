@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIRST LOVE · 初恋车队接档器管理平台</title>
+<link rel="icon" href="/chuxin-logo.jpg?v=2" type="image/jpeg">
+<link rel="stylesheet" href="/chuxin.css?v=37">
+</head>
+<body>
+<div class="cx-shell">
+  <aside class="cx-sidebar">
+    <a class="cx-side-brand" href="/chuxin.html">
+      <span class="cx-side-logo"><img src="/chuxin-logo.jpg?v=2" alt="初恋车队"></span>
+      <span class="cx-side-brand-text">
+        <strong>初恋车队</strong>
+        <small>FIRST LOVE</small>
+      </span>
+    </a>
+    <nav class="cx-side-nav" aria-label="管理菜单">
+      <button type="button" class="cx-side-item is-active" id="navActivities">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+        活动管理
+      </button>
+      <button type="button" class="cx-side-item" id="navUsers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        用户管理
+      </button>
+      <button type="button" class="cx-side-item" id="navRequests">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
+        注册申请 <span class="cx-nav-count" id="requestCount">0</span>
+      </button>
+      <div class="cx-side-space" aria-hidden="true"></div>
+    </nav>
+  </aside>
+
+  <div class="cx-workspace">
+    <header class="cx-topbar">
+      <div class="cx-topbar-title">接档器后台</div>
+      <div class="cx-top-actions">
+        <div class="cx-user" id="accountBtn" title="打开账号管理">
+          <span class="cx-avatar" id="userAvatar">初</span>
+          <span class="cx-user-info">
+            <strong id="userName">—</strong>
+            <small id="userRole">—</small>
+          </span>
+        </div>
+        <button type="button" class="cx-icon-btn" id="passwordBtn" title="修改密码" aria-label="修改密码">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8"/><path d="m17 6 3 3"/><path d="m14 9 2 2"/></svg>
+        </button>
+        <button type="button" class="cx-icon-btn" id="logoutBtn" title="退出登录" aria-label="退出登录">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="cx-page">
+      <div id="activityView">
+        <div class="cx-page-head">
+          <h1>活动管理</h1>
+          <div class="cx-page-actions">
+            <button type="button" class="cx-seg is-active" id="currentBtn">当前活动</button>
+            <button type="button" class="cx-seg" id="historyBtn">活动历史 <span id="historyCount">0</span></button>
+            <button type="button" class="cx-btn primary" id="newActivityBtn" onclick="if (!window.__newActivityBound && window.openActivity) window.openActivity(null)">新建活动</button>
+          </div>
+        </div>
+
+        <div class="cx-filter-row">
+          <input type="search" id="activitySearch" placeholder="搜索活动名称" autocomplete="off">
+          <button type="button" class="cx-btn" id="searchBtn">搜索</button>
+        </div>
+
+        <section class="cx-table-card">
+          <div id="activityTable" class="cx-activity-table"><div class="cx-table-empty">暂无活动信息</div></div>
+        </section>
+      </div>
+
+      <div id="usersView" hidden>
+        <div class="cx-page-head"><h1>用户管理</h1></div>
+        <div class="cx-filter-row">
+          <input type="search" id="userSearch" placeholder="搜索账号、QQ、车队编号、HMP ID" autocomplete="off">
+          <button type="button" class="cx-btn" id="userSearchBtn">搜索</button>
+        </div>
+        <section class="cx-table-card">
+          <div id="userTable" class="cx-user-table"><div class="cx-table-empty">暂无注册用户</div></div>
+        </section>
+      </div>
+
+      <div id="requestsView" hidden>
+        <div class="cx-page-head"><h1>注册申请</h1></div>
+        <div class="cx-filter-row">
+          <input type="search" id="requestSearch" placeholder="搜索账号、QQ、车队编号、HMP ID" autocomplete="off">
+          <button type="button" class="cx-btn" id="requestSearchBtn">搜索</button>
+        </div>
+        <section class="cx-table-card">
+          <div id="requestTable" class="cx-user-table"><div class="cx-table-empty">暂无注册申请</div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- 新建/编辑活动 -->
+<div class="cx-layer" id="activityLayer" hidden>
+  <div class="cx-backdrop" data-activity-close></div>
+  <form class="cx-modal cx-activity-modal" id="activityForm" novalidate>
+    <header class="cx-modal-head">
+      <div><h2 id="activityTitle">新建活动</h2><p>填写活动信息，存档 ZIP 可选</p></div>
+      <button type="button" class="cx-close" data-activity-close>×</button>
+    </header>
+    <div class="cx-modal-body">
+      <label class="cx-field"><span>活动名称 *</span><input id="actName" maxlength="120" placeholder="如：新春环岛巡游" required></label>
+      <div class="cx-form-grid">
+        <label class="cx-field"><span>日期 *</span><input id="actDate" type="date" required></label>
+        <label class="cx-field"><span>服务器</span><input id="actServer" maxlength="80" placeholder="如：CN.Origin #1"></label>
+      </div>
+      <div class="cx-form-grid">
+        <label class="cx-field"><span>开始时间</span><input id="actStart" type="time"></label>
+        <label class="cx-field"><span>结束时间</span><input id="actEnd" type="time"></label>
+      </div>
+      <div class="cx-preset-row">
+        <span>常用时段</span>
+        <button type="button" class="cx-preset" id="presetBtn">19:00 - 23:00</button>
+        <button type="button" class="cx-preset" id="managePresetBtn">管理预设</button>
+      </div>
+      <div class="cx-field">
+        <span>存档 ZIP（可选，选文件后自动上传）</span>
+        <div class="cx-file-control">
+          <label class="cx-btn primary cx-file-btn" for="actZip">选择文件</label>
+          <span class="cx-file-name" id="actZipName">未选择文件</span>
+          <input id="actZip" type="file" accept=".zip,application/zip" hidden>
+        </div>
+      </div>
+      <div class="cx-upload-progress" id="uploadProgress" hidden>
+        <div class="cx-upload-bar"><span id="uploadBar"></span></div>
+        <small id="uploadText">准备上传…</small>
+      </div>
+      <p class="cx-error" id="activityError" hidden></p>
+    </div>
+    <footer class="cx-modal-foot">
+      <button type="button" class="cx-btn ghost" data-activity-close>取消</button>
+      <button type="submit" class="cx-btn primary" id="activitySubmit">保存</button>
+    </footer>
+  </form>
+</div>
+
+<!-- 编辑用户 -->
+<div class="cx-layer" id="userEditLayer" hidden>
+  <div class="cx-backdrop" data-user-edit-close></div>
+  <form class="cx-modal" id="userEditForm">
+    <header class="cx-modal-head">
+      <div><h2>编辑用户</h2><p id="userEditSub">修改昵称和资料</p></div>
+      <button type="button" class="cx-close" data-user-edit-close>×</button>
+    </header>
+    <div class="cx-modal-body">
+      <label class="cx-field"><span>昵称</span><input id="editDisplayName" maxlength="20" placeholder="例如：初恋车队-半仙"></label>
+      <div class="cx-form-grid">
+        <label class="cx-field"><span>车队编号</span><input id="editTeamCode" maxlength="30"></label>
+        <label class="cx-field"><span>车队职责</span><input id="editPosition" maxlength="30"></label>
+      </div>
+      <div class="cx-form-grid">
+        <label class="cx-field"><span>邮箱</span><input id="editEmail" type="email" maxlength="80"></label>
+        <label class="cx-field"><span>HMP ID</span><input id="editHmpId" maxlength="40"></label>
+      </div>
+      <p class="cx-error" id="userEditError" hidden></p>
+    </div>
+    <footer class="cx-modal-foot">
+      <button type="button" class="cx-btn ghost" data-user-edit-close>取消</button>
+      <button type="submit" class="cx-btn primary" id="userEditSubmit">保存</button>
+    </footer>
+  </form>
+</div>
+
+<!-- 账号管理 -->
+<div class="cx-layer" id="adminLayer" hidden>
+  <div class="cx-backdrop" data-admin-close></div>
+  <div class="cx-admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <header class="cx-admin-head">
+      <div><h2 id="adminTitle">账号管理</h2><p>管理初恋车队平台的主管理和管理账号</p></div>
+      <button type="button" class="cx-close" data-admin-close>×</button>
+    </header>
+    <div class="cx-admin-toolbar">
+      <label class="cx-admin-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="adminSearch" placeholder="搜索账号、昵称…" autocomplete="off">
+      </label>
+      <button type="button" class="cx-btn primary" id="addAdminBtn" hidden>添加管理</button>
+      <button type="button" class="cx-btn ghost" id="adminRefreshBtn">刷新</button>
+    </div>
+    <div class="cx-admin-tabs" id="adminTabs">
+      <button type="button" class="cx-admin-tab is-active" data-role="all">全部 <span id="countAll">0</span></button>
+      <button type="button" class="cx-admin-tab" data-role="owner">主管理 <span id="countOwner">0</span></button>
+      <button type="button" class="cx-admin-tab" data-role="manager">管理 <span id="countManager">0</span></button>
+    </div>
+    <div class="cx-admin-body" id="adminBody"></div>
+  </div>
+</div>
+
+<!-- 添加管理 -->
+<div class="cx-layer" id="addLayer" hidden>
+  <div class="cx-backdrop" data-add-close></div>
+  <form class="cx-modal" id="addForm">
+    <header class="cx-modal-head">
+      <div><h2>添加管理</h2><p>从已通过审核的用户中选择一个账号，升级为管理</p></div>
+      <button type="button" class="cx-close" data-add-close>×</button>
+    </header>
+    <div class="cx-modal-body">
+      <label class="cx-field"><span>选择用户</span><select id="newAdminAccount" required></select></label>
+      <p class="cx-error" id="addError" hidden></p>
+    </div>
+    <footer class="cx-modal-foot">
+      <button type="button" class="cx-btn ghost" data-add-close>取消</button>
+      <button type="submit" class="cx-btn primary" id="addSubmit">添加为管理</button>
+    </footer>
+  </form>
+</div>
+
+<!-- 修改密码 -->
+<div class="cx-layer" id="passwordLayer" hidden>
+  <div class="cx-backdrop" data-password-close></div>
+  <form class="cx-modal" id="passwordForm">
+    <header class="cx-modal-head">
+      <div><h2>修改密码</h2><p>修改当前登录账号的密码</p></div>
+      <button type="button" class="cx-close" data-password-close>×</button>
+    </header>
+    <div class="cx-modal-body">
+      <label class="cx-field"><span>当前密码</span><input id="oldPassword" type="password" autocomplete="current-password" required></label>
+      <label class="cx-field"><span>新密码</span><input id="newPassword2" type="password" maxlength="64" autocomplete="new-password" required></label>
+      <p class="cx-error" id="passwordError" hidden></p>
+    </div>
+    <footer class="cx-modal-foot">
+      <button type="button" class="cx-btn ghost" data-password-close>取消</button>
+      <button type="submit" class="cx-btn primary" id="passwordSubmit">保存</button>
+    </footer>
+  </form>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var sessionKey = 'firstlove-site-bg-url';
+  var lastKey = 'firstlove-site-bg-last-url';
+  var fallback = ['/bg/bg-1.jpg', '/bg/bg-2.jpg', '/bg/bg-3.jpg'];
+
+  function apply(url) {
+    document.documentElement.style.setProperty('--cx-bg', "url('" + String(url).replace(/'/g, "\\'") + "')");
+  }
+
+  function clearBackground() {
+    document.documentElement.style.removeProperty('--cx-bg');
+  }
+
+  function pick(pool, previous) {
+    var choices = pool.filter(function (url) { return url !== previous; });
+    if (!choices.length) choices = pool;
+    return choices[Math.floor(Math.random() * choices.length)];
+  }
+
+  // 只有图片真正加载成功后才切换，避免 302/404 导致背景突然消失
+  function applyWhenReady(url, pool, tried) {
+    if (!url || tried.indexOf(url) !== -1) return;
+    tried.push(url);
+    var image = new Image();
+    image.onload = function () { apply(url); };
+    image.onerror = function () {
+      clearBackground();
+      var next = pool.filter(function (item) { return tried.indexOf(item) === -1; });
+      if (next.length) applyWhenReady(pick(next, url), pool, tried);
+    };
+    image.src = url;
+  }
+
+  var saved = '';
+  try { saved = sessionStorage.getItem(sessionKey) || ''; } catch (e) { saved = ''; }
+
+  fetch('/api/backgrounds', { headers: { Accept: 'application/json' } })
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (data) {
+      var pool = data && Array.isArray(data.urls) && data.urls.length ? data.urls : fallback;
+      pool = pool.filter(function (url, index) { return pool.indexOf(url) === index; });
+      var chosen = saved && pool.indexOf(saved) !== -1 ? saved : '';
+      if (!chosen) {
+        var last = '';
+        try { last = localStorage.getItem(lastKey) || ''; } catch (e) { last = ''; }
+        chosen = pick(pool, last);
+      }
+      try {
+        sessionStorage.setItem(sessionKey, chosen);
+        localStorage.setItem(lastKey, chosen);
+      } catch (e) { /* ignore */ }
+      applyWhenReady(chosen, pool, []);
+    })
+    .catch(function () {
+      applyWhenReady(pick(fallback, ''), fallback, []);
+    });
+})();
+
+</script>
+<script src="/chuxin.js?v=25"></script>
+</body>
+</html>

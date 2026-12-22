@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#146b3a">
+<title>存档接档器 · 绿叶物流</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/save-loader.css">
+  <script src="/theme-glass.js?v=2"></script>
+  <link rel="stylesheet" href="/theme-glass.css?v=19">
+</head>
+<body class="sl-body">
+
+<header class="sl-top">
+  <a class="sl-brand" href="/">
+    <img src="/logo.png" alt="">
+    <span><strong>绿叶物流</strong><small>存档接档器</small></span>
+  </a>
+  <div class="sl-top-actions">
+    <span class="sl-user" id="slUser">—</span>
+    <a class="btn ghost" href="/">返回网站</a>
+  </div>
+</header>
+
+<main class="sl-wrap">
+  <section class="sl-hero">
+    <div>
+      <span class="sl-kicker">LVYE SAVE LOADER</span>
+      <h1>一键接档，自动处理 DLC</h1>
+      <p>管理员上传存档后，这里会自动刷新。选好游戏目录和存档目录，点「部署」即可自动卸载 DLC、安装存档；点「卸载」会移除存档并恢复 DLC。</p>
+    </div>
+    <div class="sl-hero-side">
+      <a class="btn primary" href="/downloads/LvYeSaveLoaderSetup.exe">下载接档器安装程序</a>
+      <div class="sl-badge">仅支持 Edge / Chrome 电脑版</div>
+    </div>
+  </section>
+
+  <div class="sl-warn" id="slUnsupported" hidden>
+    当前浏览器不支持本地文件夹读写，请用最新版 Edge 或 Chrome 打开本页。
+  </div>
+
+  <div class="sl-grid">
+    <section class="sl-card sl-saves">
+      <header class="sl-card-head">
+        <div>
+          <h2>存档库</h2>
+          <p id="slSaveSub">正在读取…</p>
+        </div>
+        <button type="button" class="btn ghost" id="slRefresh">刷新</button>
+      </header>
+      <div class="sl-save-list" id="slSaveList">
+        <div class="sl-empty">正在加载存档…</div>
+      </div>
+
+      <div class="sl-admin" id="slAdmin" hidden>
+        <h3>上传新存档</h3>
+        <div class="sl-form">
+          <label>存档名称<input id="slName" maxlength="60" placeholder="例如：第 13 次公开活动存档"></label>
+          <label>版本/备注名<input id="slVersion" maxlength="30" placeholder="例如：v1 / 1.57"></label>
+          <label class="sl-wide">说明<textarea id="slNote" rows="2" maxlength="300" placeholder="可选，队员能看到"></textarea></label>
+          <label class="sl-wide sl-file">选择 ZIP 存档包<input type="file" id="slFile" accept=".zip,application/zip"></label>
+        </div>
+        <div class="sl-upload-row">
+          <button type="button" class="btn primary" id="slUpload">上传存档</button>
+          <div class="sl-progress" id="slProgress" hidden><span id="slProgressBar"></span></div>
+        </div>
+        <p class="sl-hint" id="slUploadHint">存档包请用 ZIP，里面包含完整的档案文件夹（有 profile.sii）。</p>
+      </div>
+    </section>
+
+    <section class="sl-card sl-deploy">
+      <header class="sl-card-head">
+        <div>
+          <h2>本机部署</h2>
+          <p>第一次使用需要选择两个文件夹，浏览器会记住权限。</p>
+        </div>
+        <span class="sl-dot" id="slStateDot"></span>
+      </header>
+
+      <div class="sl-paths">
+        <div class="sl-path">
+          <div><b>游戏目录</b><small id="slGamePath">未选择 · 选包含 eurotrucks2.exe 的文件夹</small></div>
+          <button type="button" class="btn ghost" id="slPickGame">选择</button>
+        </div>
+        <div class="sl-path">
+          <div><b>存档目录</b><small id="slSavePath">未选择 · 选 profiles\&lt;档案&gt;\save 文件夹</small></div>
+          <button type="button" class="btn ghost" id="slPickSave">选择</button>
+        </div>
+      </div>
+
+      <div class="sl-deploy-actions">
+        <button type="button" class="btn primary sl-big" id="slDeploy">部署选中存档</button>
+        <button type="button" class="btn ghost" id="slUninstall">卸载存档</button>
+      </div>
+
+      <div class="sl-dlc">
+        <div class="sl-dlc-head">
+          <div>
+            <h3>DLC 管理（自动判断）</h3>
+            <p id="slDlcSub">选好游戏目录后自动扫描</p>
+          </div>
+          <div class="sl-dlc-btns">
+            <button type="button" class="btn ghost" id="slDlcUnload">卸载 DLC</button>
+            <button type="button" class="btn ghost" id="slDlcRestore">恢复 DLC</button>
+            <button type="button" class="btn ghost" id="slDlcScan">重新扫描</button>
+          </div>
+        </div>
+        <div class="sl-dlc-list" id="slDlcList"><div class="sl-empty">尚未扫描</div></div>
+        <p class="sl-dlc-note">自动识别每一台电脑装的地图扩展和挂车/货物包，只卸载这些；卡车、涂装、内饰、调校、旗帜、音乐等 DLC 保留。检测到多少个就判断多少个，不再固定数量。</p>
+      </div>
+
+      <div class="sl-log" id="slLog" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <section class="sl-help">
+    <h3>使用说明</h3>
+    <ol>
+      <li>游戏目录选 <code>Steam\steamapps\common\Euro Truck Simulator 2</code>，里面能看到 <code>eurotrucks2.exe</code> 和 <code>dlc_*.scs</code>。</li>
+      <li>存档目录选 <code>文档\Euro Truck Simulator 2\profiles\你的档案\save</code>。</li>
+      <li>部署前请关闭欧卡 2；部署只会移动 20 个影响存档的地图/挂车 DLC 到 <code>游戏目录\dlc</code>，涂装、内饰、调校、旗帜等 DLC 保留不动。</li>
+      <li>卸载会移除刚才安装的存档，并把它们移回游戏根目录；同名文件不会覆盖。</li>
+    </ol>
+  </section>
+</main>
+
+<div class="sl-toast" id="slToast" hidden></div>
+<script src="/jszip.min.js"></script>
+<script src="/save-loader.js"></script>
+</body>
+</html>

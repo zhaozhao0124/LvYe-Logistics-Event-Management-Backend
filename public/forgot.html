@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#146b3a">
+<title>找回密码 · 绿叶物流活动管理平台</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/login.css">
+<link rel="stylesheet" href="/footer.css">
+  <script src="/theme-glass.js?v=2"></script>
+  <link rel="stylesheet" href="/theme-glass.css?v=30">
+</head>
+<body>
+<main class="login-wrap">
+  <form class="login-card" id="forgotForm" novalidate>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <img id="brandLogo" src="/logo.png" alt="">
+      </span>
+      <span class="brand-text">
+        <strong id="brandName">绿叶物流</strong>
+        <small id="brandSub">活动管理平台</small>
+      </span>
+    </div>
+
+    <h1 id="pageTitle">忘记密码</h1>
+    <p class="sub" id="pageSub">提交申请后，需管理员同意；同意后密码会重置为 123456</p>
+
+    <div class="field">
+      <label for="username">账号（QQ 号）</label>
+      <input id="username" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="请输入你的账号" required>
+    </div>
+
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <button type="submit" class="submit" id="submitBtn">提交申请</button>
+
+    <p class="hint">想起来了？<a href="/login.html">返回登录</a></p>
+  </form>
+
+  <div class="login-card success-card" id="successCard" hidden>
+    <div class="success-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+    </div>
+    <h1 id="successTitle">申请已提交</h1>
+    <p class="sub" id="successSub">管理员同意后，密码会重置为 <strong>123456</strong>。请用新密码登录，并立即在右上角「修改密码」里改成自己的密码。</p>
+    <a class="submit link-button" id="backLogin" href="/login.html">返回登录</a>
+  </div>
+</main>
+
+<footer id="miniFooter" class="mini-footer"></footer>
+<script src="/guard.js"></script>
+<script src="/forgot.js?v=3"></script>
+<script src="/footer.js?v=2"></script>
+
+</body>
+</html>

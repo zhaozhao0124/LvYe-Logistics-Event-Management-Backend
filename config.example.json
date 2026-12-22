@@ -1,0 +1,34 @@
+{
+  "port": 8787,
+  "host": "0.0.0.0",
+  "openBrowser": false,
+  "sessionMinutes": 5,
+  "saveLoaderKey": "请改成只有自己知道的接档器密钥",
+  "chuxinOwnerUsername": "chuxin",
+  "chuxinOwnerPassword": "请改成初芯主管理密码",
+  "chuxinOwnerDisplayName": "初恋车队主管理",
+  "users": [
+    {
+      "username": "admin",
+      "password": "请改成主管理密码",
+      "role": "owner"
+    },
+    {
+      "username": "manager",
+      "password": "请改成管理密码",
+      "role": "manager"
+    },
+    {
+      "username": "guest",
+      "password": "请改成只读密码",
+      "role": "viewer"
+    }
+  ],
+  "qqBot": {
+    "enabled": false,
+    "apiUrl": "http://127.0.0.1:3000/send_group_msg",
+    "token": "",
+    "groupIds": ["123456789", "987654321"],
+    "sendTimes": ["08:00", "12:00"]
+  }
+}

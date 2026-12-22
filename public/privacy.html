@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#146b3a">
+<title>隐私政策 · 绿叶物流活动管理平台</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/legal.css">
+<link rel="stylesheet" href="/footer.css">
+  <script src="/theme-glass.js?v=2"></script>
+  <link rel="stylesheet" href="/theme-glass.css?v=19">
+</head>
+<body class="legal-body">
+
+<header class="legal-top">
+  <a class="brand" href="/">
+    <img src="/logo.png" alt="">
+    <span><strong>绿叶物流</strong><small>活动管理平台</small></span>
+  </a>
+  <a class="back" href="/">返回首页 →</a>
+</header>
+
+<main class="legal-wrap">
+  <article class="legal-card">
+    <h1>隐私政策</h1>
+    <p class="meta">生效日期：2026 年 10 月 28 日 · 适用于绿叶物流活动管理平台</p>
+
+    <p>我们重视你的个人信息。本政策说明本站收集哪些信息、为什么收集、如何保存和保护，以及你可以如何管理自己的信息。</p>
+
+    <h2>一、我们收集的信息</h2>
+    <h3>1. 账号信息</h3>
+    <ul>
+      <li>QQ 号（作为登录账号，并用于 QQ 号真实性校验）；</li>
+      <li>QQ 昵称、头像（校验通过时从腾讯公开接口读取，用于显示账号信息卡）；</li>
+      <li>你填写的昵称 / 车队名；</li>
+      <li>密码（仅保存加密后的哈希值，使用 scrypt，不保存明文）；</li>
+      <li>账号角色、审核状态、注册与审核时间。</li>
+    </ul>
+
+    <h3>2. 活动信息</h3>
+    <ul>
+      <li>活动日期、名称、服务器、发车时间、YY、公里数、起点、终点、车位、登记人、备注；</li>
+      <li>你上传的车位图、路线图及缩略图；</li>
+      <li>活动的创建、修改、删除、恢复时间和操作人。</li>
+    </ul>
+
+    <h3>3. 运行与安全信息</h3>
+    <ul>
+      <li>登录会话标识（Cookie）；</li>
+      <li>为防刷而临时使用的 IP 地址与请求次数（仅用于限流，不写入业务数据库）；</li>
+      <li>操作日志、QQ 通知发送记录（谁在什么时间做了什么、发到哪些群、成功数量）。</li>
+    </ul>
+
+    <h2>二、我们如何使用这些信息</h2>
+    <ul>
+      <li>完成登录、权限判断和账号审核；</li>
+      <li>展示活动列表、日历、详情和车位图 / 路线图；</li>
+      <li>生成今日活动通知并发送到你配置的 QQ 群；</li>
+      <li>记录操作日志，便于追溯误删、误改；</li>
+      <li>防止恶意注册、暴力破解和接口滥用；</li>
+      <li>生成数据备份，防止数据丢失。</li>
+    </ul>
+    <p>我们不会将你的信息用于广告投放，也不会出售你的个人信息。</p>
+
+    <h2>三、Cookie 与会话</h2>
+    <ul>
+      <li>登录成功后，本站会写入一个名为 <strong>gl_session</strong> 的会话 Cookie，用于识别登录状态；</li>
+      <li>该 Cookie 为 HttpOnly，脚本无法读取；会话在无操作约 5 分钟后失效，需要重新登录；</li>
+      <li>本站不使用第三方广告或统计 Cookie。</li>
+    </ul>
+
+    <h2>四、存储与安全</h2>
+    <ul>
+      <li>数据保存在本站服务器的 SQLite 数据库和 JSON 副本中，图片保存在服务器文件目录；</li>
+      <li>密码使用 scrypt 加盐哈希，管理员也无法直接看到你的明文密码；</li>
+      <li>活动图片仅登录后可访问，未登录访问会被跳转到登录页；</li>
+      <li>我们通过每日自动备份、恢复前备份和手动备份降低丢失风险；</li>
+      <li>但请理解：任何互联网服务都无法保证绝对安全，请勿使用与其他网站相同的密码。</li>
+    </ul>
+
+    <h2>五、共享与第三方</h2>
+    <ul>
+      <li><strong>腾讯 QQ / QQ 群机器人</strong>：注册校验会调用 QQ 接口查询号码是否存在及公开昵称；活动通知会发送到你配置的 QQ 群。相关处理同时受腾讯的隐私规则约束；</li>
+      <li><strong>TruckersMP</strong>：本站会读取其公开活动接口，用于展示“TMP 近期活动”，不会向其发送你的账号信息；</li>
+      <li><strong>QQ 头像服务</strong>：账号信息卡中的头像来自腾讯公开头像地址；</li>
+      <li>除法律法规要求或你另行同意外，我们不会向其他第三方提供你的个人信息。</li>
+    </ul>
+
+    <h2>六、保存期限</h2>
+    <ul>
+      <li>账号信息在账号存续期间保存；注销或删除后，我们会在合理时间内清理；</li>
+      <li>活动记录在站内保存；移入回收站后仍会保留，直到被彻底删除；</li>
+      <li>数据库每日备份默认保留最近 7 份，手动备份由管理员自行管理；</li>
+      <li>操作日志和通知记录用于追溯，按需保留，可定期清理。</li>
+    </ul>
+
+    <h2>七、你的权利</h2>
+    <p>你可以通过网站底部联系方式联系管理员，行使以下权利：</p>
+    <ul>
+      <li>查询、更正你的账号信息（昵称、QQ 号等）；</li>
+      <li>删除你登记的活动或上传的图片；</li>
+      <li>申请注销账号；</li>
+      <li>了解你的信息如何被使用，或提出异议。</li>
+    </ul>
+    <p>为保护账号安全，我们可能需要先核实你的身份。</p>
+
+    <h2>八、未成年人</h2>
+    <p>本站面向车队成员。未满 18 周岁的用户应在监护人同意和指导下使用；监护人如发现未成年人信息被不当收集，可联系我们删除。</p>
+
+    <h2>九、政策更新</h2>
+    <p>我们可能根据功能或法规变化更新本政策，更新后会在本页公布并修改生效日期。重大变化会在站内或 QQ 群提示。</p>
+
+    <h2>十、联系我们</h2>
+    <p>如对本政策或个人信息处理有疑问，可通过网站底部的 QQ 号或 QQ 群联系管理员。</p>
+
+    <p class="note">本政策为车队自用平台的通用说明，不构成法律意见；如涉及正式商用或大规模收集个人信息，建议咨询专业律师。</p>
+  </article>
+
+  <div class="legal-footer-links">
+    <a href="/terms.html">服务条款</a>
+    <a href="/privacy.html">隐私政策</a>
+    <a href="/">返回首页</a>
+  </div>
+</main>
+
+<footer id="miniFooter" class="mini-footer"></footer>
+<script src="/footer.js?v=2"></script>
+</body>
+</html>

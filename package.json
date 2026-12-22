@@ -1,0 +1,14 @@
+{
+  "name": "greenleaf-activity",
+  "version": "1.0.0",
+  "private": true,
+  "description": "绿叶物流 · 车队活动管理平台",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

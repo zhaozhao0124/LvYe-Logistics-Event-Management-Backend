@@ -1,0 +1,20 @@
+{
+  "brand": "绿叶物流",
+  "slogan": "活动管理平台",
+  "about": "绿叶物流车队活动登记与通知平台，记录每一场联运。",
+  "copyright": "© {year} 绿叶物流 · 保留所有权利",
+  "icp": "粤ICP备00000000号",
+  "icpUrl": "https://beian.miit.gov.cn/",
+  "links": [
+    { "label": "活动首页", "url": "/" },
+    { "label": "申请账号", "url": "/register.html" },
+    { "label": "找回密码", "url": "/forgot.html" },
+    { "label": "管理登录", "url": "/login.html" }
+  ],
+  "contact": {
+    "qq": "123456789",
+    "qqUrl": "",
+    "email": "admin@example.com",
+    "note": "有问题请加 QQ 联系管理员"
+  }
+}
