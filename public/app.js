@@ -7,7 +7,7 @@
 'use strict';
 
 const API = '/api/activities';
-const APP_VERSION = '2026-11-16';
+const APP_VERSION = '2026-12-25';
 const MAX_UPLOAD_MB = 25;
 const IMAGE_MAX_SIDE = 2560;
 const IMAGE_QUALITY = 0.9;
@@ -824,7 +824,11 @@ async function fillTmpEventDetails(id) {
       $('#f-date').value = `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
       $('#f-departTime').value = `${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
     }
-    if (event.server) $('#f-server').value = event.server;
+    if (event.server) {
+      const nextPlatform = platformServers('haulmp').includes(event.server) ? 'haulmp' : 'tmp';
+      if (nextPlatform !== formPlatform) setPlatform(nextPlatform, false);
+      $('#f-server').value = event.server;
+    }
     if (event.startPoint) $('#f-startPoint').value = event.startPoint;
     if (event.endPoint) $('#f-endPoint').value = event.endPoint;
     toast('已自动填入活动日期、时间、服务器和路线');
@@ -838,14 +842,22 @@ function platformServers(platform) {
 }
 
 function setPlatform(platform, keepServer = true) {
+  const previousPlatform = formPlatform;
   formPlatform = platform === 'haulmp' ? 'haulmp' : 'tmp';
   const options = platformServers(formPlatform);
-  const select = $('#f-server');
-  if (select) {
-    const current = select.value;
-    select.innerHTML = '<option value="">请选择服务器</option>'
-      + options.map((name) => `<option value="${esc(name)}">${esc(name)}</option>`).join('');
-    select.value = keepServer && options.includes(current) ? current : '';
+  const input = $('#f-server');
+  if (input) {
+    const current = input.value.trim();
+    if (!keepServer) {
+      input.value = '';
+    } else if (current && platformServers(previousPlatform).includes(current) && !options.includes(current)) {
+      // Clear a preset from the previous platform, but keep manually entered servers.
+      input.value = '';
+    }
+  }
+  const list = $('#f-server-options');
+  if (list) {
+    list.innerHTML = options.map((name) => `<option value="${esc(name)}"></option>`).join('');
   }
   $$('#platformTabs .platform-tab').forEach((tab) => {
     tab.classList.toggle('is-active', tab.dataset.platform === formPlatform);
@@ -876,7 +888,8 @@ function openForm(item = null) {
   };
 
   const haulServers = platformServers('haulmp');
-  setPlatform(item && haulServers.includes(String(item.server || '')) ? 'haulmp' : 'tmp', false);
+  const savedPlatform = item && ['tmp', 'haulmp'].includes(item.platform) ? item.platform : '';
+  setPlatform(savedPlatform || (item && haulServers.includes(String(item.server || '')) ? 'haulmp' : 'tmp'), false);
 
   setValue('name', item?.name || '');
   setValue('date', item?.date || todayString());
@@ -937,6 +950,7 @@ function collectPayload() {
   return {
     name: field('name'),
     date: field('date'),
+    platform: formPlatform,
     server: field('server'),
     departTime: field('departTime'),
     yy: field('yy'),

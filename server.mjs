@@ -1145,10 +1145,13 @@ function normalize(input, previous = {}, options = {}) {
 
   const statusInput = String(input.status ?? previous.status ?? 'published');
   const status = ['draft', 'published', 'cancelled'].includes(statusInput) ? statusInput : 'published';
+  const platformInput = String(input.platform ?? previous.platform ?? '').trim().toLowerCase();
+  const platform = platformInput === 'haulmp' || platformInput === 'tmp' ? platformInput : '';
 
   return {
     name,
     date,
+    platform,
     server: pick('server', 60),
     departTime: pick('departTime', 10),
     yy: pick('yy', 30),

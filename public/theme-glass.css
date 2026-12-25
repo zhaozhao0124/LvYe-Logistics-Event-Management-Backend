@@ -878,7 +878,7 @@ textarea:focus {
   color: #d9ffe7;
   box-shadow: inset 0 0 0 1px rgba(143, 230, 177, .28);
 }
-/* 活动表单文字和服务器下拉 */
+/* 活动表单文字和服务器输入框（可下拉选择 / 可手动输入） */
 #activityForm .field label,
 #activityForm > .modal-body label,
 #activityForm .form-hint,
@@ -902,7 +902,7 @@ textarea:focus {
   color: #f4fbf7 !important;
 }
 
-#f-server option {
+#f-server-options option {
   background: #0b1610 !important;
   color: #f4fbf7 !important;
 }

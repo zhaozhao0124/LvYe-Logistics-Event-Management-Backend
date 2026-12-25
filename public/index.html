@@ -9,9 +9,9 @@
 <link rel="stylesheet" href="/styles.css?v=2.5.2">
 <link rel="stylesheet" href="/footer.css">
   <script src="/theme-glass.js?v=2"></script>
-  <link rel="stylesheet" href="/theme-glass.css?v=30">
+  <link rel="stylesheet" href="/theme-glass.css?v=31">
 </head>
-<body data-version="2026-11-16">
+<body data-version="2026-12-25">
 
 <!-- ================= 顶部栏 ================= -->
 <header class="topbar">
@@ -245,15 +245,16 @@
         </div>
         <div class="field">
           <label for="f-server">服务器</label>
-          <select id="f-server" name="server">
-            <option value="">请选择服务器</option>
-            <option value="Simulation 1">Simulation 1</option>
-            <option value="Simulation 2">Simulation 2</option>
-            <option value="Simulation 3">Simulation 3</option>
-            <option value="Arcade">Arcade</option>
-            <option value="ProMods">ProMods</option>
-            <option value="Event Server">Event Server</option>
-          </select>
+          <input id="f-server" name="server" list="f-server-options" maxlength="60"
+                 placeholder="选择或输入服务器" autocomplete="off">
+          <datalist id="f-server-options">
+            <option value="Simulation 1"></option>
+            <option value="Simulation 2"></option>
+            <option value="Simulation 3"></option>
+            <option value="Arcade"></option>
+            <option value="ProMods"></option>
+            <option value="Event Server"></option>
+          </datalist>
         </div>
       </div>
 
@@ -725,7 +726,7 @@
 <div class="toast-wrap" id="toastWrap" role="status" aria-live="polite"></div>
 
 <script src="/guard.js"></script>
-<script src="/app.js?v=2.12.0"></script>
+<script src="/app.js?v=2.12.1"></script>
 <script src="/footer.js?v=2"></script>
 
 </body>
