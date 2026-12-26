@@ -10,7 +10,7 @@
 - 数据与运维：SQLite 或 JSON 存储、每日数据库备份、备份下载/恢复、审计日志
 - 存档接档器：存档上传/下载、接档器密钥校验
 - 车队信息：TruckersMP / HMP 在线状态、TMP 活动及在线状态与地图查询
-- 绿叶物流专属图床：主站右侧悬浮入口进入独立图床页面，支持拖拽/点击/粘贴上传、缩略图、图片库搜索，以及 URL / HTML / BBCode / Markdown / Markdown with link / Thumbnail url / Delete url 一键导出与“复制全部”
+- 绿叶物流专属图床：主站右侧悬浮入口进入独立图床页面，支持拖拽/点击/粘贴上传、缩略图、图片库搜索、排序、只看我的、分页加载、大图预览、批量选择与批量删除，以及 URL / HTML / BBCode / Markdown / Markdown with link / Thumbnail url / Delete url 一键导出与“复制全部”
 
 ## 环境要求
 

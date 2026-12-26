@@ -755,3 +755,267 @@
     transition: none;
   }
 }
+
+/* ---------------------------------------------------------------- 图片库增强 */
+
+.gh-library-tools {
+  justify-content: flex-end;
+}
+
+.gh-chip-btn {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.gh-chip-btn.is-active {
+  background: rgba(143, 230, 177, .18) !important;
+  border-color: rgba(143, 230, 177, .5) !important;
+  color: #d9ffe7 !important;
+  box-shadow: inset 0 0 0 1px rgba(143, 230, 177, .2);
+}
+
+.gh-sort-select {
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 12px;
+}
+
+.gh-sort-select select {
+  max-width: 125px;
+  font-size: 12.5px;
+}
+
+.gh-selection-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 1px solid rgba(143, 230, 177, .26);
+  border-radius: 14px;
+  background: rgba(143, 230, 177, .09);
+  color: var(--glass-text, var(--ink));
+  font-size: 13px;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.gh-selection-count {
+  margin-right: 3px;
+}
+
+.gh-selection-count b {
+  color: #8fe6b1;
+  font-size: 15px;
+}
+
+.gh-selection-bar .gh-small-btn {
+  height: 32px;
+}
+
+.gh-selection-bar .btn:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+}
+
+.gh-select-box {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 3;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .46);
+  border-radius: 9px;
+  background: rgba(7, 17, 12, .68);
+  color: transparent;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+
+.gh-select-box svg {
+  width: 16px;
+  height: 16px;
+}
+
+.gh-select-box:hover {
+  border-color: #c6ffdb;
+}
+
+.gh-select-box.is-checked {
+  border-color: #e1ffeb;
+  background: #1aa35a;
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(143, 230, 177, .2);
+}
+
+.gh-card.is-selected {
+  border-color: rgba(143, 230, 177, .72);
+  box-shadow: 0 0 0 1px rgba(143, 230, 177, .32), var(--glass-shadow, var(--shadow-sm));
+}
+
+.gh-load-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.gh-load-more .btn {
+  height: 36px;
+  padding: 0 18px;
+}
+
+.gh-load-more span {
+  color: var(--glass-muted, var(--muted));
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------------- 大图预览 */
+
+.gh-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.gh-lightbox-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, 100%);
+  max-height: 92vh;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--glass-line, var(--line));
+  border-radius: 22px;
+  background: var(--glass-panel, var(--surface));
+  box-shadow: var(--glass-shadow, var(--shadow-lg));
+  -webkit-backdrop-filter: var(--glass-blur, none);
+  backdrop-filter: var(--glass-blur, none);
+  color: var(--glass-text, var(--ink));
+}
+
+.gh-lightbox-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 10px 10px 0;
+  background: #050b08;
+}
+
+.gh-lightbox-image img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: 12px;
+}
+
+.gh-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 12px;
+  background: rgba(8, 18, 13, .72);
+  color: #f2fbf5;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.gh-lightbox-close:hover {
+  background: rgba(255, 255, 255, .18);
+}
+
+.gh-lightbox-card figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 18px 16px;
+  background: rgba(8, 18, 13, .64);
+}
+
+.gh-lightbox-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+
+.gh-lightbox-info strong {
+  overflow: hidden;
+  color: var(--glass-text, var(--ink));
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gh-lightbox-info span {
+  color: var(--glass-muted, var(--muted));
+  font-size: 12px;
+}
+
+.gh-lightbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 760px) {
+  .gh-library-tools {
+    justify-content: flex-start;
+  }
+  .gh-select-box {
+    top: 7px;
+    left: 7px;
+    width: 30px;
+    height: 30px;
+  }
+  .gh-lightbox {
+    padding: 10px;
+  }
+  .gh-lightbox-card {
+    max-height: 94vh;
+    border-radius: 18px;
+  }
+  .gh-lightbox-image img {
+    max-height: 58vh;
+  }
+  .gh-lightbox-card figcaption {
+    padding: 10px 12px 12px;
+  }
+  .gh-lightbox-actions {
+    width: 100%;
+  }
+  .gh-lightbox-actions .btn {
+    flex: 1 1 auto;
+  }
+}

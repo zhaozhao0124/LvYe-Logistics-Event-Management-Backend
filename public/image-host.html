@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="/footer.css">
 <script src="/theme-glass.js?v=2"></script>
 <link rel="stylesheet" href="/theme-glass.css?v=31">
-<link rel="stylesheet" href="/image-host.css?v=2">
+<link rel="stylesheet" href="/image-host.css?v=3">
 </head>
 <body class="gh-body">
 
@@ -94,6 +94,17 @@
         <p class="gh-library-sub" id="ghLibrarySub">正在读取图片…</p>
       </div>
       <div class="gh-library-tools">
+        <button type="button" class="chip gh-chip-btn" id="selectModeBtn" hidden aria-pressed="false">批量选择</button>
+        <button type="button" class="chip gh-chip-btn" id="mineFilterBtn" hidden aria-pressed="false">只看我的</button>
+        <label class="select gh-sort-select">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+          <select id="sortSelect" aria-label="排序方式">
+            <option value="new">最新上传</option>
+            <option value="old">最早上传</option>
+            <option value="name">文件名 A–Z</option>
+            <option value="size">文件大小</option>
+          </select>
+        </label>
         <label class="search gh-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input type="search" id="searchInput" placeholder="搜索文件名或上传人…" autocomplete="off" aria-label="搜索图片">
@@ -104,7 +115,18 @@
         </button>
       </div>
     </div>
+    <div class="gh-selection-bar" id="selectionBar" hidden>
+      <span class="gh-selection-count">已选 <b id="selectedCount">0</b> 张</span>
+      <button type="button" class="btn ghost gh-small-btn" id="selectAllVisibleBtn">全选当前结果</button>
+      <button type="button" class="btn ghost gh-small-btn" id="copySelectedBtn" disabled>复制选中直链</button>
+      <button type="button" class="btn danger gh-small-btn" id="deleteSelectedBtn" disabled>删除所选</button>
+      <button type="button" class="btn ghost gh-small-btn" id="clearSelectionBtn">取消选择</button>
+    </div>
     <div class="gh-grid" id="galleryGrid" aria-live="polite"></div>
+    <div class="gh-load-more" id="loadMoreWrap" hidden>
+      <button type="button" class="btn ghost" id="loadMoreBtn">加载更多</button>
+      <span id="loadMoreHint"></span>
+    </div>
   </section>
 </main>
 
@@ -140,9 +162,29 @@
   </section>
 </div>
 
+<!-- ================= 图片大图预览 ================= -->
+<div class="gh-lightbox" id="lightboxLayer" hidden>
+  <div class="gh-modal-backdrop" data-lightbox-close></div>
+  <figure class="gh-lightbox-card" role="dialog" aria-modal="true" aria-label="图片预览">
+    <button type="button" class="gh-lightbox-close" data-lightbox-close aria-label="关闭图片预览">×</button>
+    <div class="gh-lightbox-image"><img id="lightboxImg" alt=""></div>
+    <figcaption>
+      <div class="gh-lightbox-info">
+        <strong id="lightboxName">—</strong>
+        <span id="lightboxMeta">—</span>
+      </div>
+      <div class="gh-lightbox-actions">
+        <a class="btn ghost gh-small-btn" id="lightboxDownloadBtn" href="#">下载原图</a>
+        <a class="btn ghost gh-small-btn" id="lightboxOpenBtn" href="#" target="_blank" rel="noopener">新标签打开</a>
+        <button type="button" class="btn primary gh-small-btn" id="lightboxExportBtn">导出链接</button>
+      </div>
+    </figcaption>
+  </figure>
+</div>
+
 <div class="toast-wrap" id="toastWrap" role="status" aria-live="polite"></div>
 
-<script src="/image-host.js?v=1"></script>
+<script src="/image-host.js?v=2"></script>
 <script src="/footer.js?v=2"></script>
 </body>
 </html>
