@@ -10,7 +10,7 @@
 - 数据与运维：SQLite 或 JSON 存储、每日数据库备份、备份下载/恢复、审计日志
 - 存档接档器：存档上传/下载、接档器密钥校验
 - 车队信息：TruckersMP / HMP 在线状态、TMP 活动及在线状态与地图查询
-- 绿叶物流专属图床：主站顶栏进入独立图床页面，支持拖拽/点击/粘贴上传、缩略图、图片库搜索，以及 URL / HTML / BBCode / Markdown / Markdown with link / Thumbnail url / Delete url 一键导出与“复制全部”
+- 绿叶物流专属图床：主站右侧悬浮入口进入独立图床页面，支持拖拽/点击/粘贴上传、缩略图、图片库搜索，以及 URL / HTML / BBCode / Markdown / Markdown with link / Thumbnail url / Delete url 一键导出与“复制全部”
 
 ## 环境要求
 
@@ -38,7 +38,7 @@ greenleaf-activity/
 
 ## 图床说明
 
-- 页面入口：`/image-host.html`（主站顶栏最右侧的「图床」按钮）；`public/image-host.html`、`public/image-host.css`、`public/image-host.js` 为图床页面文件。
+- 页面入口：`/image-host.html`（主站右侧靠边悬浮的「图床」按钮，原顶栏按钮布局保持不变）；`public/image-host.html`、`public/image-host.css`、`public/image-host.js` 为图床页面文件。
 - 上传/删除/图片库管理需要登录；只读账号仅可浏览和复制链接。公开图片直链 `/gallery/<文件名>`、缩略图 `/gallery/thumb/<文件名>` 和删除确认页 `/gallery/delete/<token>` 不要求登录，适合在公告、论坛和 QQ 群中分享。
 - 原图与缩略图保存在 `data/gallery/`，元数据保存在 `data/gallery.json`（都在被 Git 忽略的 `data/` 目录中，请照常备份 `data/`）。
 - 单张原图上限 16MB，支持 JPG / PNG / WebP / GIF；删除链接带随机 token，打开后需再次确认才会删除。
