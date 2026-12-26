@@ -63,10 +63,6 @@
   letter-spacing: -.04em;
 }
 
-.gh-hero h1 span {
-  color: #8fe6b1;
-}
-
 .gh-hero p {
   max-width: 720px;
   margin: 0;
@@ -264,39 +260,9 @@
 }
 
 .gh-search {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  flex: 0 1 300px;
   width: min(300px, 76vw);
   min-width: 200px;
-  height: 40px;
-  padding: 0 12px;
-  border: 1px solid var(--glass-line, var(--line));
-  border-radius: 12px;
-  background: var(--glass-input, var(--surface-soft));
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-}
-
-.gh-search svg {
-  flex: none;
-  color: var(--glass-muted, var(--muted));
-  font-size: 16px;
-}
-
-.gh-search input {
-  width: 100%;
-  min-width: 0;
-  height: 36px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: var(--glass-text, var(--ink)) !important;
-  font-size: 13px;
-  outline: none;
 }
 
 .gh-refresh-btn {
