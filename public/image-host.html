@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#146b3a">
+<title>图床 · 绿叶物流</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/styles.css?v=2.5.2">
+<link rel="stylesheet" href="/footer.css">
+<script src="/theme-glass.js?v=2"></script>
+<link rel="stylesheet" href="/theme-glass.css?v=31">
+<link rel="stylesheet" href="/image-host.css?v=1">
+</head>
+<body class="gh-body">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand gh-brand" href="/" title="返回活动管理平台">
+      <span class="brand-mark" aria-hidden="true"><img src="/logo.png" alt=""></span>
+      <span class="brand-text">
+        <strong>绿叶物流</strong>
+        <small>活动管理平台 · 图床</small>
+      </span>
+    </a>
+
+    <div class="topbar-actions gh-topbar-actions">
+      <button type="button" class="btn ghost theme-btn" id="themeBtn" title="切换深色模式" aria-label="切换深色模式">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <span id="themeLabel">深色</span>
+      </button>
+      <a class="btn ghost" href="/" title="返回活动管理平台">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        返回活动管理
+      </a>
+      <div class="user-chip gh-user-chip" id="ghUserChip" hidden>
+        <span class="user-avatar" id="ghUserAvatar">·</span>
+        <span class="user-info">
+          <strong id="ghUserName">—</strong>
+          <small id="ghUserRole">—</small>
+        </span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page gh-page">
+  <section class="gh-hero" aria-labelledby="ghPageTitle">
+    <div class="gh-hero-copy">
+      <span class="gh-eyebrow"><i aria-hidden="true"></i> 绿叶物流 · 专属图床</span>
+      <h1 id="ghPageTitle">图床<span aria-hidden="true">.</span></h1>
+      <p>给车队公告、活动海报和群聊截图一个稳定的家。上传后一键导出图片直链、HTML、BBCode 和 Markdown。</p>
+    </div>
+    <div class="gh-stats" aria-label="图床统计">
+      <div class="gh-stat">
+        <strong id="ghCount">—</strong>
+        <span>已上传图片</span>
+      </div>
+      <div class="gh-stat">
+        <strong id="ghStorage">—</strong>
+        <span>占用空间</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="gh-upload-panel" id="uploadPanel" aria-label="上传图片">
+    <div class="gh-upload-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+    </div>
+    <div class="gh-upload-copy">
+      <h2>上传新图片</h2>
+      <p>把图片拖到这里，或点击右侧按钮选择；也可以直接 <kbd>Ctrl</kbd> + <kbd>V</kbd> 粘贴剪贴板图片。</p>
+      <p class="gh-upload-limit">支持 JPG / PNG / WebP / GIF · 单张 ≤ 16 MB · 可多选</p>
+    </div>
+    <div class="gh-upload-actions">
+      <button type="button" class="btn primary" id="chooseBtn" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 15-5-5L5 20"/></svg>
+        选择图片
+      </button>
+    </div>
+    <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+    <div class="gh-upload-progress" id="uploadProgress" hidden>
+      <div class="gh-progress-copy"><span id="uploadProgressText">准备上传…</span></div>
+      <div class="gh-progress-track"><span id="uploadProgressBar"></span></div>
+    </div>
+  </section>
+  <p class="gh-readonly-hint" id="readonlyHint" hidden>当前账号是只读角色，只能浏览和复制图片链接，不能上传或删除图片。</p>
+
+  <section class="gh-library" aria-labelledby="ghLibraryTitle">
+    <div class="gh-library-head">
+      <div>
+        <span class="gh-eyebrow">图片库</span>
+        <h2 id="ghLibraryTitle">最近上传</h2>
+        <p class="gh-library-sub" id="ghLibrarySub">正在读取图片…</p>
+      </div>
+      <div class="gh-library-tools">
+        <label class="gh-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="searchInput" placeholder="搜索文件名或上传人…" autocomplete="off" aria-label="搜索图片">
+        </label>
+        <button type="button" class="btn ghost gh-refresh-btn" id="refreshBtn" title="刷新图片库">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M4.5 17A8 8 0 0 0 19 15"/><path d="M4 17v-5h5"/><path d="M19.5 7A8 8 0 0 0 5 9"/></svg>
+          <span>刷新</span>
+        </button>
+      </div>
+    </div>
+    <div class="gh-grid" id="galleryGrid" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="siteFooter" class="site-footer"></footer>
+
+<!-- ================= 导出图片链接（弹窗） ================= -->
+<div class="gh-modal-layer" id="linkLayer" hidden>
+  <div class="gh-modal-backdrop" data-gh-close></div>
+  <section class="gh-modal" role="dialog" aria-modal="true" aria-labelledby="linkTitle">
+    <header class="gh-modal-head">
+      <div>
+        <span class="gh-eyebrow">导出链接</span>
+        <h2 id="linkTitle">图片链接</h2>
+        <p id="linkSub"></p>
+      </div>
+      <button type="button" class="gh-modal-close" data-gh-close aria-label="关闭导出链接窗口">×</button>
+    </header>
+    <div class="gh-modal-body">
+      <div class="gh-export-top">
+        <img id="exportThumb" alt="" width="84" height="84">
+        <div class="gh-export-meta">
+          <strong id="exportName">—</strong>
+          <span id="exportMeta">—</span>
+        </div>
+        <button type="button" class="btn primary" id="copyAllBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          复制全部
+        </button>
+      </div>
+      <p class="gh-export-note">点每一行右侧的“复制”单独使用，或点“复制全部”得到带标签的全部链接。删除链接请只发给需要删除图片的人。</p>
+      <div class="gh-link-rows" id="linkRows"></div>
+    </div>
+  </section>
+</div>
+
+<div class="toast-wrap" id="toastWrap" role="status" aria-live="polite"></div>
+
+<script src="/image-host.js?v=1"></script>
+<script src="/footer.js?v=2"></script>
+</body>
+</html>

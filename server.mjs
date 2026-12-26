@@ -27,6 +27,9 @@ const BACKGROUND_DIR = path.join(DATA_DIR, 'backgrounds');
 const NOTICE_DEFAULT_FILE = path.join(DATA_DIR, 'notice-default-image.json');
 const SAVES_DIR = path.join(DATA_DIR, 'saves');
 const SAVES_FILE = path.join(DATA_DIR, 'saves.json');
+const GALLERY_DIR = path.join(DATA_DIR, 'gallery');
+const GALLERY_THUMB_DIR = path.join(GALLERY_DIR, 'thumbs');
+const GALLERY_FILE = path.join(DATA_DIR, 'gallery.json');
 const CONFIG_FILE = path.join(ROOT, 'config.json');
 
 let savesData = { saves: [] };
@@ -42,6 +45,21 @@ async function persistSaves() {
   const temp = `${SAVES_FILE}.tmp`;
   await fsp.writeFile(temp, `${JSON.stringify(savesData, null, 2)}\n`, 'utf8');
   await fsp.rename(temp, SAVES_FILE);
+}
+
+let galleryData = { version: 1, items: [] };
+try {
+  const parsed = JSON.parse(await fsp.readFile(GALLERY_FILE, 'utf8'));
+  if (parsed && Array.isArray(parsed.items)) galleryData = { version: 1, items: parsed.items };
+} catch {
+  /* 首次运行还没有图床元数据 */
+}
+
+async function persistGallery() {
+  await fsp.mkdir(DATA_DIR, { recursive: true });
+  const temp = `${GALLERY_FILE}.tmp`;
+  await fsp.writeFile(temp, `${JSON.stringify(galleryData, null, 2)}\n`, 'utf8');
+  await fsp.rename(temp, GALLERY_FILE);
 }
 
 // SQLite 数据库（Node 22.5+ 内置）；不可用时自动退回 JSON
@@ -587,7 +605,7 @@ const SESSION_COOKIE = 'gl_session';
 /** 会话空闲有效期：关闭页面后超过这个时间没有请求就要重新登录（默认 5 分钟） */
 const SESSION_MINUTES = Math.max(1, Number(config.sessionMinutes) || 5);
 const SESSION_TTL = SESSION_MINUTES * 60 * 1000;
-const PUBLIC_FILES = new Set(['/login.html', '/login.css', '/login.js', '/favicon.png', '/logo.png', '/register.html', '/register.js', '/forgot.html', '/forgot.js', '/guard.js', '/footer.js', '/footer.css', '/qq.html', '/terms.html', '/privacy.html', '/legal.css', '/share.html', '/share.css', '/share.js', '/save-loader.html', '/save-loader.css', '/save-loader.js', '/chuxin.html', '/chuxin.css', '/chuxin.js', '/chuxin-bg.js', '/chuxin-logo.jpg', '/jszip.min.js', '/theme-glass.css', '/theme-glass.js', '/tmp-map-ets2.jpg', '/map-locations.json', '/hmp-map.js', '/hmp-style.js', '/maplibre-gl.mjs', '/maplibre-gl-shared.mjs', '/maplibre-gl-worker.mjs', '/maplibre-gl.css', '/bg/bg-1.jpg', '/bg/bg-2.jpg', '/bg/bg-3.jpg', '/downloads/LvYeSaveLoaderSetup.exe']);
+const PUBLIC_FILES = new Set(['/login.html', '/login.css', '/login.js', '/favicon.png', '/logo.png', '/styles.css', '/register.html', '/register.js', '/forgot.html', '/forgot.js', '/guard.js', '/footer.js', '/footer.css', '/qq.html', '/terms.html', '/privacy.html', '/legal.css', '/share.html', '/share.css', '/share.js', '/save-loader.html', '/save-loader.css', '/save-loader.js', '/chuxin.html', '/chuxin.css', '/chuxin.js', '/chuxin-bg.js', '/chuxin-logo.jpg', '/jszip.min.js', '/theme-glass.css', '/theme-glass.js', '/tmp-map-ets2.jpg', '/map-locations.json', '/hmp-map.js', '/hmp-style.js', '/maplibre-gl.mjs', '/maplibre-gl-shared.mjs', '/maplibre-gl-worker.mjs', '/maplibre-gl.css', '/bg/bg-1.jpg', '/bg/bg-2.jpg', '/bg/bg-3.jpg', '/downloads/LvYeSaveLoaderSetup.exe']);
 const MUTATING_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 
 const sessions = new Map();   // token -> { username, role, expires }
@@ -609,6 +627,8 @@ setInterval(() => {
 
 const MAX_BODY = 40 * 1024 * 1024;        // 单次请求上限 40MB（两张压缩图）
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;  // 单张图片上限 8MB
+const GALLERY_MAX_BYTES = 16 * 1024 * 1024;       // 图床原图上限 16MB
+const GALLERY_THUMB_MAX_BYTES = 2 * 1024 * 1024;  // 图床缩略图上限 2MB
 
 class HttpError extends Error {
   constructor(status, message) {
@@ -754,6 +774,7 @@ async function backupJsonBeforeDb() {
 
 async function initStorage() {
   await fsp.mkdir(UPLOAD_DIR, { recursive: true });
+  await fsp.mkdir(GALLERY_THUMB_DIR, { recursive: true });
   await backupJsonBeforeDb();
 
   // 优先从 SQLite 数据库恢复；数据库为空时才读 JSON（并自动导入数据库）
@@ -1093,6 +1114,307 @@ async function resolveImages(input, previous) {
 
 async function removeUploads(list) {
   for (const url of Array.isArray(list) ? list : []) await removeUpload(url);
+}
+
+/* ------------------------------------------------------------------ */
+/* 绿叶物流专用图床                                                    */
+/* ------------------------------------------------------------------ */
+
+const GALLERY_MIME_BY_EXT = {
+  jpg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+  gif: 'image/gif',
+};
+
+function publicOrigin(req) {
+  const proto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim()
+    || (req.socket?.encrypted ? 'https' : 'http');
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'localhost').split(',')[0].trim();
+  return `${proto}://${host}`;
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[ch]));
+}
+
+function galleryAltName(fileName) {
+  return String(fileName || '图片')
+    .replace(/[\\\[\]()\r\n\t]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim() || '图片';
+}
+
+function sanitizeGalleryName(value) {
+  let name = String(value || '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim();
+  name = name.split(/[\\/]/).pop() || '';
+  name = name.replace(/\s+/g, ' ').trim().slice(0, 140);
+  return name || '图片';
+}
+
+function decodeGalleryImage(dataUrl, maxBytes, label) {
+  const match = /^data:image\/(png|jpe?g|webp|gif);base64,([A-Za-z0-9+/=\s]+)$/.exec(String(dataUrl || ''));
+  if (!match) throw new HttpError(400, `${label}格式不支持，只能上传 JPG / PNG / WebP / GIF`);
+  let ext = match[1].toLowerCase();
+  if (ext === 'jpeg') ext = 'jpg';
+  const buffer = Buffer.from(match[2].replace(/\s+/g, ''), 'base64');
+  if (!buffer.length) throw new HttpError(400, `${label}内容为空，请重新选择`);
+  if (buffer.length > maxBytes) {
+    throw new HttpError(413, `${label}不能超过 ${Math.round(maxBytes / 1024 / 1024)}MB，请压缩后重试`);
+  }
+
+  let actual = '';
+  if (buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) actual = 'jpg';
+  else if (buffer.length >= 8 && buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47
+      && buffer[4] === 0x0d && buffer[5] === 0x0a && buffer[6] === 0x1a && buffer[7] === 0x0a) actual = 'png';
+  else if (/^GIF8[79]a$/.test(buffer.subarray(0, 6).toString('latin1'))) actual = 'gif';
+  else if (buffer.length >= 12 && buffer.subarray(0, 4).toString('latin1') === 'RIFF'
+      && buffer.subarray(8, 12).toString('latin1') === 'WEBP') actual = 'webp';
+  if (!actual || actual !== ext) throw new HttpError(400, `${label}内容与声明的格式不一致，请重新选择图片`);
+  return { buffer, ext: actual, mime: GALLERY_MIME_BY_EXT[actual] };
+}
+
+function galleryItemView(req, item, viewer) {
+  const base = publicOrigin(req);
+  const url = `${base}/gallery/${item.storedName}`;
+  const thumbnailUrl = item.thumbName ? `${base}/gallery/thumb/${item.thumbName}` : url;
+  const canDelete = Boolean(viewer && viewer.platform !== 'chuxin' && isStaffRole(viewer.role));
+  const deleteUrl = canDelete ? `${base}/gallery/delete/${item.deleteToken}` : '';
+  const htmlAlt = galleryAltName(item.fileName);
+  const markdownAlt = htmlAlt.replace(/[*_`~]/g, '');
+  return {
+    id: item.id,
+    fileName: item.fileName,
+    size: item.size,
+    width: item.width || 0,
+    height: item.height || 0,
+    createdAt: item.createdAt,
+    uploader: item.uploader || '',
+    uploaderName: item.uploaderName || item.uploader || '',
+    canDelete,
+    links: {
+      url,
+      html: `<img src="${escapeHtml(url)}" alt="${escapeHtml(htmlAlt)}" loading="lazy">`,
+      bbcode: `[img]${url}[/img]`,
+      markdown: `![${markdownAlt}](${url})`,
+      markdownLink: `[![${markdownAlt}](${thumbnailUrl})](${url})`,
+      thumbnailUrl,
+      deleteUrl,
+    },
+  };
+}
+
+function galleryListPayload(req, viewer) {
+  const items = galleryData.items
+    .slice()
+    .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+  return {
+    images: items.map((item) => galleryItemView(req, item, viewer)),
+    stats: {
+      count: items.length,
+      totalBytes: items.reduce((sum, item) => sum + (Number(item.size) || 0), 0),
+    },
+  };
+}
+
+async function deleteGalleryItem(predicate) {
+  let removed = null;
+  await withLock(async () => {
+    const index = galleryData.items.findIndex(predicate);
+    if (index < 0) return;
+    removed = galleryData.items[index];
+    galleryData.items.splice(index, 1);
+    await persistGallery();
+  });
+  if (!removed) return null;
+  const files = [path.join(GALLERY_DIR, path.basename(String(removed.storedName || '')))];
+  if (removed.thumbName) files.push(path.join(GALLERY_THUMB_DIR, path.basename(String(removed.thumbName))));
+  await Promise.allSettled(files.map((file) => fsp.unlink(file)));
+  return removed;
+}
+
+async function createGalleryImage(req, currentUser, body) {
+  if (!body || typeof body !== 'object') throw new HttpError(400, '上传数据格式不正确');
+  const fileName = sanitizeGalleryName(body.fileName);
+  const image = decodeGalleryImage(body.dataUrl, GALLERY_MAX_BYTES, '图片');
+  let thumbnail = null;
+  if (body.thumbnailDataUrl) {
+    try {
+      thumbnail = decodeGalleryImage(body.thumbnailDataUrl, GALLERY_THUMB_MAX_BYTES, '缩略图');
+    } catch {
+      thumbnail = null;
+    }
+  }
+
+  const id = `g-${Date.now().toString(36)}-${crypto.randomBytes(6).toString('hex')}`;
+  const storedName = `${id}.${image.ext}`;
+  const thumbName = thumbnail ? `${id}.thumb.${thumbnail.ext}` : '';
+  const width = Number(body.width);
+  const height = Number(body.height);
+  const item = {
+    id,
+    fileName,
+    storedName,
+    thumbName,
+    size: image.buffer.length,
+    width: Number.isFinite(width) ? Math.max(0, Math.min(200000, Math.round(width))) : 0,
+    height: Number.isFinite(height) ? Math.max(0, Math.min(200000, Math.round(height))) : 0,
+    createdAt: new Date().toISOString(),
+    uploader: currentUser?.username || '',
+    uploaderName: currentUser?.displayName || currentUser?.username || '',
+    deleteToken: crypto.randomBytes(16).toString('hex'),
+  };
+
+  await fsp.mkdir(GALLERY_THUMB_DIR, { recursive: true });
+  await fsp.writeFile(path.join(GALLERY_DIR, storedName), image.buffer);
+  if (thumbnail) await fsp.writeFile(path.join(GALLERY_THUMB_DIR, thumbName), thumbnail.buffer);
+  try {
+    await withLock(async () => {
+      galleryData.items.unshift(item);
+      try {
+        await persistGallery();
+      } catch (err) {
+        const index = galleryData.items.indexOf(item);
+        if (index >= 0) galleryData.items.splice(index, 1);
+        throw err;
+      }
+    });
+  } catch (err) {
+    await Promise.allSettled([
+      fsp.unlink(path.join(GALLERY_DIR, storedName)),
+      ...(thumbName ? [fsp.unlink(path.join(GALLERY_THUMB_DIR, thumbName))] : []),
+    ]);
+    throw err;
+  }
+  await audit(currentUser, '上传图床图片', `${fileName} · ${image.buffer.length} bytes`);
+  return galleryItemView(req, item, currentUser);
+}
+
+function sendHtmlPage(res, status, html) {
+  const body = Buffer.from(html, 'utf8');
+  res.writeHead(status, {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Content-Length': body.length,
+    'Cache-Control': 'no-store',
+  });
+  res.end(body);
+}
+
+function galleryDeleteExpiredHtml() {
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#146b3a">
+<title>删除链接已失效 · 绿叶物流图床</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/theme-glass.css">
+<style>
+.gd-shell { max-width: 760px; margin: 0 auto; padding: 44px 22px 80px; }
+.gd-card { padding: 38px 34px; text-align: center; }
+.gd-icon { width: 64px; height: 64px; margin: 0 auto 18px; display: grid; place-items: center; border-radius: 20px; background: rgba(143, 230, 177, .14); color: #8fe6b1; font-size: 30px; }
+.gd-card h1 { margin: 0 0 10px; font-size: 25px; }
+.gd-card p { margin: 0 auto 22px; max-width: 460px; color: var(--glass-muted, var(--muted)); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" style="text-decoration:none;color:inherit">
+      <span class="brand-mark"><img src="/logo.png" alt="绿叶物流"></span>
+      <span class="brand-text"><strong>绿叶物流</strong><small>活动管理平台</small></span>
+    </a>
+    <div class="topbar-actions"><span class="btn ghost" style="pointer-events:none">图床 · 删除确认</span></div>
+  </div>
+</header>
+<main class="gd-shell">
+  <section class="card gd-card">
+    <div class="gd-icon" aria-hidden="true">!</div>
+    <h1>删除链接已失效</h1>
+    <p>这张图片可能已经被删除，或者链接不完整。</p>
+    <a class="btn ghost" href="/">返回活动管理</a>
+  </section>
+</main>
+</body>
+</html>`;
+}
+
+function galleryDeletePageHtml(token, item) {
+  const fileName = escapeHtml(item.fileName || '图片');
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#146b3a">
+<title>删除图片 · 绿叶物流图床</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/theme-glass.css">
+<style>
+.gd-shell { max-width: 760px; margin: 0 auto; padding: 44px 22px 80px; }
+.gd-card { padding: 38px 34px; text-align: center; }
+.gd-icon { width: 64px; height: 64px; margin: 0 auto 18px; display: grid; place-items: center; border-radius: 20px; background: rgba(255, 160, 140, .16); color: #ffb8a8; font-size: 30px; font-weight: 800; }
+.gd-icon.gd-success { background: rgba(143, 230, 177, .14); color: #8fe6b1; }
+.gd-kicker { display: block; margin-bottom: 8px; color: #8fe6b1; font-size: 12px; font-weight: 700; letter-spacing: .14em; }
+.gd-card h1 { margin: 0 0 10px; font-size: 26px; }
+.gd-file { display: inline-block; max-width: 100%; margin: 0 auto 14px; padding: 6px 12px; border-radius: 9px; background: rgba(255, 255, 255, .07); color: #eef7f1; font-size: 13px; word-break: break-all; }
+.gd-desc { margin: 0 auto 22px; max-width: 470px; color: var(--glass-muted, var(--muted)); }
+.gd-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.gd-status { min-height: 20px; margin: 16px 0 0; color: #ffb8a8; font-size: 13px; }
+@media (max-width: 560px) { .gd-shell { padding: 24px 14px 60px; } .gd-card { padding: 28px 18px; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" style="text-decoration:none;color:inherit">
+      <span class="brand-mark"><img src="/logo.png" alt="绿叶物流"></span>
+      <span class="brand-text"><strong>绿叶物流</strong><small>活动管理平台</small></span>
+    </a>
+    <div class="topbar-actions"><span class="btn ghost" style="pointer-events:none">图床 · 删除确认</span></div>
+  </div>
+</header>
+<main class="gd-shell">
+  <section class="card gd-card" id="deleteCard">
+    <div class="gd-icon" aria-hidden="true">!</div>
+    <span class="gd-kicker">绿叶物流 · 专属图床</span>
+    <h1>删除这张图片？</h1>
+    <p class="gd-file">${fileName}</p>
+    <p class="gd-desc">确认后，图片直链和缩略图都会立即失效，且无法恢复。</p>
+    <div class="gd-actions">
+      <button type="button" class="btn danger" id="confirmDelete">确认删除</button>
+      <a class="btn ghost" href="/image-host.html">取消并返回图床</a>
+    </div>
+    <p class="gd-status" id="deleteStatus" role="status"></p>
+  </section>
+</main>
+<script>
+(() => {
+  const token = ${JSON.stringify(token)};
+  const button = document.getElementById('confirmDelete');
+  const status = document.getElementById('deleteStatus');
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    status.textContent = '正在删除…';
+    try {
+      const res = await fetch('/api/gallery/delete/' + encodeURIComponent(token), { method: 'POST', headers: { Accept: 'application/json' } });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || '删除失败，请稍后再试');
+      document.getElementById('deleteCard').innerHTML = '<div class="gd-icon gd-success">✓</div><span class="gd-kicker">绿叶物流 · 专属图床</span><h1>图片已删除</h1><p class="gd-desc">这个删除链接已经失效，图片直链和缩略图链接均不可再访问。</p><div class="gd-actions"><a class="btn primary" href="/image-host.html">返回图床</a><a class="btn ghost" href="/">返回活动管理</a></div>';
+    } catch (error) {
+      button.disabled = false;
+      status.textContent = error.message || '删除失败，请稍后再试';
+    }
+  });
+})();
+</script>
+</body>
+</html>`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -2979,6 +3301,26 @@ async function handleApi(req, res, pathname) {
     throw new HttpError(403, '初恋车队账号不能访问绿叶物流接口');
   }
 
+  if (pathname === '/api/gallery/images' && method === 'GET') {
+    return sendJson(res, 200, galleryListPayload(req, currentUser));
+  }
+
+  if (pathname === '/api/gallery/images' && method === 'POST') {
+    if (!isStaffRole(currentUser?.role)) throw new HttpError(403, '只读账号没有上传图床图片的权限');
+    const body = await readJson(req);
+    const image = await createGalleryImage(req, currentUser, body);
+    return sendJson(res, 201, { ok: true, image });
+  }
+
+  const galleryImageMatch = /^\/api\/gallery\/images\/([\w-]+)$/.exec(pathname);
+  if (galleryImageMatch && method === 'DELETE') {
+    if (!isStaffRole(currentUser?.role)) throw new HttpError(403, '只读账号没有删除图床图片的权限');
+    const removed = await deleteGalleryItem((item) => item.id === galleryImageMatch[1]);
+    if (!removed) throw new HttpError(404, '图片不存在或已删除');
+    await audit(currentUser, '删除图床图片', removed.fileName || removed.id);
+    return sendJson(res, 200, { ok: true });
+  }
+
   if (pathname.startsWith('/api/hmp-map/proxy/') && method === 'GET') {
     const requestUrl = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
     const upstreamPath = pathname.slice('/api/hmp-map/proxy'.length);
@@ -4403,6 +4745,15 @@ const server = http.createServer(async (req, res) => {
       return await handleForgot(req, res);
     }
 
+    // 图床删除链接（无需登录，用每张图片独立的随机 token 验证）
+    const galleryDeleteApiMatch = /^\/api\/gallery\/delete\/([a-f0-9]{32})$/.exec(pathname);
+    if (galleryDeleteApiMatch && req.method === 'POST') {
+      const removed = await deleteGalleryItem((row) => row.deleteToken === galleryDeleteApiMatch[1]);
+      if (!removed) return sendJson(res, 404, { error: '删除链接已失效或图片已删除' });
+      await audit({ username: '图床删除链接', role: 'public' }, '删除图床图片', removed.fileName || removed.id);
+      return sendJson(res, 200, { ok: true });
+    }
+
     // 注册页实时校验 QQ 号是否存在
     if (pathname === '/api/check-qq' && req.method === 'GET') {
       const ip = clientIp(req);
@@ -4513,6 +4864,25 @@ const server = http.createServer(async (req, res) => {
     // 网站底部信息（公开，不需要登录）
     if (pathname === '/api/site' && req.method === 'GET') {
       return sendJson(res, 200, await readSite());
+    }
+
+    // 图床公开直链：链接本身就是访问凭证，不要求登录
+    const galleryAssetMatch = /^\/gallery\/(thumb\/)?([A-Za-z0-9._-]+)$/.exec(pathname);
+    if (galleryAssetMatch && req.method === 'GET') {
+      const thumb = Boolean(galleryAssetMatch[1]);
+      const name = galleryAssetMatch[2];
+      const item = galleryData.items.find((row) => (thumb ? row.thumbName : row.storedName) === name);
+      if (!item) throw new HttpError(404, '图片不存在或已删除');
+      const file = path.join(thumb ? GALLERY_THUMB_DIR : GALLERY_DIR, name);
+      return await serveFile(res, file, 'public, max-age=31536000, immutable');
+    }
+
+    // 图床删除确认页：先确认再删除，避免链接预览抓取时误删
+    const galleryDeletePageMatch = /^\/gallery\/delete\/([a-f0-9]{32})$/.exec(pathname);
+    if (galleryDeletePageMatch && req.method === 'GET') {
+      const item = galleryData.items.find((row) => row.deleteToken === galleryDeletePageMatch[1]);
+      if (!item) return sendHtmlPage(res, 404, galleryDeleteExpiredHtml());
+      return sendHtmlPage(res, 200, galleryDeletePageHtml(galleryDeletePageMatch[1], item));
     }
 
     const publicActivityMatch = /^\/api\/public\/activity\/([\w-]+)$/.exec(pathname);
